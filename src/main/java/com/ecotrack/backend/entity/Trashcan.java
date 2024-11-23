@@ -52,10 +52,14 @@ public class Trashcan {
     @JoinColumn(name = "trash_type", referencedColumnName = "id")
     private TrashType trashType;
 
+    @ManyToOne
+    @JoinColumn(name = "zone_id", referencedColumnName = "id")
+    private Zone zone;
+
     @OneToMany(mappedBy = "trashcan")
     private List<Report> reports;
 
-    public Trashcan(double latitude, double longitude, TrashType trashType) {
+    public Trashcan(double latitude, double longitude, TrashType trashType, Zone zone) {
         this.latitude = latitude;
         this.longitude = longitude;
         this.fillingLevel = 100;
@@ -64,6 +68,7 @@ public class Trashcan {
         this.lastNotified = new Date(0);
         this.doNotNotify = false;
         this.trashType = trashType;
+        this.zone = zone;
     }
 
 }

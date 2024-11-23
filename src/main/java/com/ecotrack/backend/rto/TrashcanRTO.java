@@ -9,6 +9,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class TrashcanRTO {
 
+    private Long id;
     private double latitude;
     private double longitude;
     private int fillingLevel;
