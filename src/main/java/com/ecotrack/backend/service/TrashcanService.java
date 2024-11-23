@@ -63,6 +63,8 @@ public class TrashcanService {
         return new BaseResponseRTO("Trashcan created with id: " + trashcan.getId(), null);
     }
 
+
+
     public BaseResponseRTO getTrashcanList() {
 
         List<TrashcanRTO> trashcans = trashcanRepository.findTrashcanRTOList();
@@ -74,6 +76,9 @@ public class TrashcanService {
         return new BaseResponseRTO(trashcans, null);
 
     }
+
+
+
 
     public BaseResponseRTO deleteTrashcan(long trashcanId) {
 
