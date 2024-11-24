@@ -11,7 +11,7 @@ import lombok.Setter;
 @Setter
 public class Coordinate {
 
-    private Double latitude;
-    private Double longitude;
+    private Double x;
+    private Double y;
 
 }

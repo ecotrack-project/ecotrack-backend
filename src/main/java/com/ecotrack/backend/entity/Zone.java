@@ -25,7 +25,7 @@ public class Zone {
     @Column(name = "description")
     private String description;
 
-    @Column(name = "points_string")
+    @Column(name = "points_string", length = 2000)
     private String pointsString;
 
     @Transient
