@@ -43,11 +43,6 @@ public class Zone {
     @OneToMany(mappedBy = "zone")
     private List<Trashcan> trashcans;
 
-    public Zone(String description, String pointsString) {
-        this.description = description;
-        this.pointsString = pointsString;
-        this.polygon = deserializePoints(pointsString);
-    }
 
     public Polygon getPointsList() {
         return deserializePoints(pointsString);
@@ -57,16 +52,22 @@ public class Zone {
 
         GeometryFactory geometryFactory = new GeometryFactory();
         WKTReader wktReader = new WKTReader(geometryFactory);
-
+        Geometry geometry = null;
         try {
-            Geometry geometry = wktReader.read(pointsJson);
-            return geometryFactory.createPolygon(geometry.getCoordinates());
-
+            geometry = wktReader.read(pointsJson);
         } catch (ParseException e) {
-            e.printStackTrace();
             return null;
         }
+        return geometryFactory.createPolygon(geometry.getCoordinates());
     }
+
+    @PostLoad
+    private void initializePolygon() {
+        if (pointsString != null && !pointsString.isEmpty()) {
+            this.polygon = deserializePoints(pointsString);
+        }
+    }
+
 
     private String serializePoints(Polygon pointsList) {
         return pointsList.toText();

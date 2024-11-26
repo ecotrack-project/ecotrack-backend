@@ -60,7 +60,7 @@ public class TrashcanService {
 
         trashcanRepository.save(trashcan);
 
-        return new BaseResponseRTO("Trashcan created with id: " + trashcan.getId(), null);
+        return new BaseResponseRTO("Trashcan created with id: " + trashcan.getId() + " in zone: " + trashcan.getZone().getId(), null);
     }
 
 
