@@ -6,6 +6,12 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.locationtech.jts.geom.Coordinate;
+import org.locationtech.jts.geom.Geometry;
+import org.locationtech.jts.geom.GeometryFactory;
+import org.locationtech.jts.geom.Polygon;
+import org.locationtech.jts.io.ParseException;
+import org.locationtech.jts.io.WKTReader;
 
 import java.io.IOException;
 import java.util.Collections;
@@ -29,7 +35,7 @@ public class Zone {
     private String pointsString;
 
     @Transient
-    private List<Coordinate> pointsList;
+    private Polygon polygon;
 
     @OneToMany(mappedBy = "zone")
     private List<Admin> admins;
@@ -40,35 +46,29 @@ public class Zone {
     public Zone(String description, String pointsString) {
         this.description = description;
         this.pointsString = pointsString;
-        this.pointsList = deserializePoints(pointsString);
+        this.polygon = deserializePoints(pointsString);
     }
 
-    public List<Coordinate> getPointsList() {
+    public Polygon getPointsList() {
         return deserializePoints(pointsString);
     }
 
-    public void setPointsString(List<Coordinate> pointsList) {
-        this.pointsList = pointsList;
-        this.pointsString = serializePoints(pointsList);
-    }
+    private Polygon deserializePoints(String pointsJson) {
 
-    private List<Coordinate> deserializePoints(String pointsJson) {
-        ObjectMapper objectMapper = new ObjectMapper();
-        try {
-            return objectMapper.readValue(pointsJson, new TypeReference<List<Coordinate>>() {});
-        } catch (IOException e) {
-            e.printStackTrace();
-            return Collections.emptyList();
-        }
-    }
+        GeometryFactory geometryFactory = new GeometryFactory();
+        WKTReader wktReader = new WKTReader(geometryFactory);
 
-    private String serializePoints(List<Coordinate> pointsList) {
-        ObjectMapper objectMapper = new ObjectMapper();
         try {
-            return objectMapper.writeValueAsString(pointsList);
-        } catch (IOException e) {
+            Geometry geometry = wktReader.read(pointsJson);
+            return geometryFactory.createPolygon(geometry.getCoordinates());
+
+        } catch (ParseException e) {
             e.printStackTrace();
             return null;
         }
+    }
+
+    private String serializePoints(Polygon pointsList) {
+        return pointsList.toText();
     }
 }

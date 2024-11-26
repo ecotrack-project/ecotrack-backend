@@ -33,10 +33,8 @@ public class ReportController {
 
         try {
             BaseResponseRTO response = reportService.getReportList();
-
             return ResponseEntity.ok(response);
         } catch (Exception e) {
-
             return ResponseEntity.badRequest().body(new BaseResponseRTO(null, new ErrorRTO(e.getMessage())));
         }
 

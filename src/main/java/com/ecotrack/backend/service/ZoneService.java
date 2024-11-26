@@ -2,8 +2,11 @@ package com.ecotrack.backend.service;
 
 import com.ecotrack.backend.entity.Zone;
 import com.ecotrack.backend.repository.ZoneRepository;
+import org.locationtech.jts.geom.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 public class ZoneService {
@@ -13,8 +16,22 @@ public class ZoneService {
 
     public Zone findZoneByCoordinate(double latitude, double longitude) {
 
-        // TODO: find an algorithm that finds the zone by the given coordinates
+        List<Zone> zones = zoneRepository.findAll();
+        for (Zone zone : zones) {
+            if (pointInZone(latitude, longitude, zone.getPolygon())) {
+                return zone;
+            }
+        }
         return null;
 
+    }
+
+    public boolean pointInZone(double latitude, double longitude, Polygon polygon) {
+
+        GeometryFactory geometryFactory = new GeometryFactory();
+        Coordinate pointCoordinate = new Coordinate(latitude, longitude);
+        Point point = geometryFactory.createPoint(pointCoordinate);
+
+        return polygon.contains(point);
     }
 }

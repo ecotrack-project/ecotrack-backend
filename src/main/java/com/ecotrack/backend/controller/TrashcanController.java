@@ -29,9 +29,7 @@ public class TrashcanController {
         return ResponseEntity.ok(response);
     }
 
-
-
-
+    
     @PutMapping("/{trashcanId}")
     public ResponseEntity<BaseResponseRTO> updateTrashcan(@PathVariable("trashcanId") Long trashcanId, @RequestBody UpdateTrashcanTO updateTrashcanTO) {
 
