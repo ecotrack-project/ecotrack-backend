@@ -3,6 +3,9 @@ package com.ecotrack.backend.service;
 import com.ecotrack.backend.entity.TrashType;
 import com.ecotrack.backend.entity.Trashcan;
 import com.ecotrack.backend.entity.Zone;
+import com.ecotrack.backend.exception.trashcan.TrashcanNotFoundException;
+import com.ecotrack.backend.exception.type.TrashTypeNotFoundException;
+import com.ecotrack.backend.exception.zone.ZoneNotFoundException;
 import com.ecotrack.backend.repository.TrashTypeRepository;
 import com.ecotrack.backend.repository.TrashcanRepository;
 import com.ecotrack.backend.rto.BaseResponseRTO;
@@ -34,7 +37,7 @@ public class TrashcanService {
         Trashcan trashcan = trashcanRepository.findTrashcanById(trashcanId);
 
         if (ObjectUtils.isEmpty(trashcan)) {
-            return new BaseResponseRTO(null, new ErrorRTO("Trashcan not found with id: " + trashcanId));
+            throw new TrashcanNotFoundException("Trashcan not found.");
         }
 
         trashcan.setFillingLevel(updateTrashcanTO.getFillingLevel());
@@ -51,6 +54,14 @@ public class TrashcanService {
         TrashType trashType = trashTypeRepository.findTrashTypeById(createTrashcanTO.getTrashTypeId());
         Zone zone = zoneService.findZoneByCoordinate(createTrashcanTO.getLatitude(), createTrashcanTO.getLongitude());
 
+        if (ObjectUtils.isEmpty(trashType)) {
+            throw new TrashTypeNotFoundException("Trashtype not valid.");
+        }
+
+        if (ObjectUtils.isEmpty(zone)) {
+            throw new ZoneNotFoundException("The trashcan is outside of the Turin city.");
+        }
+
         Trashcan trashcan = new Trashcan(
                 createTrashcanTO.getLatitude(),
                 createTrashcanTO.getLongitude(),
@@ -64,13 +75,12 @@ public class TrashcanService {
     }
 
 
-
     public BaseResponseRTO getTrashcanList() {
 
         List<TrashcanRTO> trashcans = trashcanRepository.findTrashcanRTOList();
 
         if (ObjectUtils.isEmpty(trashcans)) {
-            return new BaseResponseRTO(null, new ErrorRTO("No trashcans found"));
+            throw new TrashcanNotFoundException("No trashcan found");
         }
 
         return new BaseResponseRTO(trashcans, null);
@@ -78,14 +88,12 @@ public class TrashcanService {
     }
 
 
-
-
-    public BaseResponseRTO deleteTrashcan(long trashcanId) {
+    public BaseResponseRTO deleteTrashcan(Long trashcanId) {
 
         Trashcan trashcan = trashcanRepository.findTrashcanById(trashcanId);
 
         if (ObjectUtils.isEmpty(trashcan)) {
-            return new BaseResponseRTO(null, new ErrorRTO("Trashcan not found with id: " + trashcanId));
+            throw new TrashcanNotFoundException("Trashcan not found.");
         }
 
         trashcanRepository.delete(trashcan);

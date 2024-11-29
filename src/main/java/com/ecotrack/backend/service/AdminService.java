@@ -1,10 +1,11 @@
 package com.ecotrack.backend.service;
 
 import com.ecotrack.backend.entity.Admin;
+import com.ecotrack.backend.exception.admin.AdminAlreadyExistsException;
+import com.ecotrack.backend.exception.admin.AdminNotFoundException;
 import com.ecotrack.backend.repository.AdminRepository;
 import com.ecotrack.backend.rto.AdminRTO;
 import com.ecotrack.backend.rto.BaseResponseRTO;
-import com.ecotrack.backend.rto.ErrorRTO;
 import com.ecotrack.backend.to.CreateAdminTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
@@ -29,7 +30,7 @@ public class AdminService implements UserDetailsService {
         Admin alreadyExistingAdmin = this.adminRepository.findAdminByEmail(createAdminTO.getEmail());
 
         if (alreadyExistingAdmin != null) {
-            return new BaseResponseRTO(null, new ErrorRTO("Email already in use"));
+            throw new AdminAlreadyExistsException("Email already in use");
         }
 
         Admin admin = new Admin();
@@ -50,7 +51,7 @@ public class AdminService implements UserDetailsService {
         List<AdminRTO> adminRTOList = this.adminRepository.findAdminRTOList();
 
         if (adminRTOList.isEmpty()) {
-            return new BaseResponseRTO(null, new ErrorRTO("No Admins found"));
+            throw new AdminNotFoundException("No Admins found");
         }
 
         return new BaseResponseRTO(adminRTOList, null);

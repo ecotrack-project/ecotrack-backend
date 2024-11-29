@@ -5,7 +5,6 @@ import com.ecotrack.backend.service.AdminService;
 import com.ecotrack.backend.to.CreateAdminTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.util.ObjectUtils;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -19,11 +18,6 @@ public class AdminController {
     public ResponseEntity<BaseResponseRTO> createAdmin(@RequestBody CreateAdminTO createAdminTO) {
 
         BaseResponseRTO response = this.adminService.createAdmin(createAdminTO);
-
-        if (!ObjectUtils.isEmpty(response.getErrorRTO())) {
-            return ResponseEntity.badRequest().body(response);
-        }
-
         return ResponseEntity.ok(response);
 
     }
@@ -32,10 +26,7 @@ public class AdminController {
     public ResponseEntity<BaseResponseRTO> getAdminList() {
 
         BaseResponseRTO response = this.adminService.getAdminRTOList();
-
-        if (!ObjectUtils.isEmpty(response.getErrorRTO())) {
-            return ResponseEntity.badRequest().body(response);
-        }
         return ResponseEntity.ok(response);
+
     }
 }

@@ -5,7 +5,6 @@ import com.ecotrack.backend.service.TrashTypeService;
 import com.ecotrack.backend.to.CreateTrashTypeTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.util.ObjectUtils;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -19,12 +18,7 @@ public class TrashTypeController {
     public ResponseEntity<BaseResponseRTO> createTrashType(@RequestBody CreateTrashTypeTO createTrashTypeTO) {
 
         BaseResponseRTO response = trashTypeService.createTrashType(createTrashTypeTO);
-
-        if (ObjectUtils.isEmpty(response.getErrorRTO())) {
-            return ResponseEntity.ok(response);
-        }
-
-        return ResponseEntity.badRequest().body(response);
+        return ResponseEntity.ok(response);
 
     }
 
@@ -32,12 +26,7 @@ public class TrashTypeController {
     public ResponseEntity<BaseResponseRTO> deleteTrashType(@RequestBody CreateTrashTypeTO createTrashTypeTO) {
 
         BaseResponseRTO response = trashTypeService.deleteTrashType(createTrashTypeTO);
-
-        if (ObjectUtils.isEmpty(response.getErrorRTO())) {
-            return ResponseEntity.ok(response);
-        }
-
-        return ResponseEntity.badRequest().body(response);
+        return ResponseEntity.ok(response);
 
     }
 
@@ -45,12 +34,8 @@ public class TrashTypeController {
     public ResponseEntity<BaseResponseRTO> getTrashTypeList() {
 
         BaseResponseRTO response = trashTypeService.getTrashTypeList();
+        return ResponseEntity.ok(response);
 
-        if (ObjectUtils.isEmpty(response.getErrorRTO())) {
-            return ResponseEntity.ok(response);
-        }
-
-        return ResponseEntity.badRequest().body(response);
     }
 
 }

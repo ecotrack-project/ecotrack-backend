@@ -1,0 +1,53 @@
+package com.ecotrack.backend.exception;
+
+import com.ecotrack.backend.exception.admin.AdminAlreadyExistsException;
+import com.ecotrack.backend.exception.report.ReportNotFoundException;
+import com.ecotrack.backend.exception.type.TrashTypeAlreadyExistsException;
+import com.ecotrack.backend.exception.type.TrashTypeNotFoundException;
+import com.ecotrack.backend.exception.zone.ZoneNotFoundException;
+import com.ecotrack.backend.rto.BaseResponseRTO;
+import com.ecotrack.backend.rto.ErrorRTO;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.ControllerAdvice;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+
+@ControllerAdvice
+public class GlobalExceptionHandler {
+
+    @ExceptionHandler(TrashTypeNotFoundException.class)
+    public ResponseEntity<BaseResponseRTO> handleTrashTypeNotFoundException(TrashTypeNotFoundException e) {
+        return ResponseEntity
+                .status(404)
+                .body(new BaseResponseRTO(null, new ErrorRTO(e.getMessage())));
+    }
+
+    @ExceptionHandler(TrashTypeAlreadyExistsException.class)
+    public ResponseEntity<BaseResponseRTO> handleTrashTypeAlreadyExistsException(TrashTypeAlreadyExistsException e) {
+        return ResponseEntity
+                .status(400)
+                .body(new BaseResponseRTO(null, new ErrorRTO(e.getMessage())));
+    }
+
+    @ExceptionHandler(ReportNotFoundException.class)
+    public ResponseEntity<BaseResponseRTO> handleReportNotFoundException(ReportNotFoundException e) {
+        return ResponseEntity
+                .status(404)
+                .body(new BaseResponseRTO(null, new ErrorRTO(e.getMessage())));
+    }
+
+    @ExceptionHandler(ZoneNotFoundException.class)
+    public ResponseEntity<BaseResponseRTO> handleZoneNotFoundException(ZoneNotFoundException e) {
+        return ResponseEntity
+                .status(404)
+                .body(new BaseResponseRTO(null, new ErrorRTO(e.getMessage())));
+    }
+
+    @ExceptionHandler(AdminAlreadyExistsException.class)
+    public ResponseEntity<BaseResponseRTO> handleAdminAlreadyExistsException(AdminAlreadyExistsException e) {
+        return ResponseEntity
+                .status(400)
+                .body(new BaseResponseRTO(null, new ErrorRTO(e.getMessage())));
+    }
+
+
+}

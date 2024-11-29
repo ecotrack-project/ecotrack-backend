@@ -1,7 +1,9 @@
 package com.ecotrack.backend.service;
 
-import com.ecotrack.backend.repository.TrashTypeRepository;
 import com.ecotrack.backend.entity.TrashType;
+import com.ecotrack.backend.exception.type.TrashTypeAlreadyExistsException;
+import com.ecotrack.backend.exception.type.TrashTypeNotFoundException;
+import com.ecotrack.backend.repository.TrashTypeRepository;
 import com.ecotrack.backend.rto.BaseResponseRTO;
 import com.ecotrack.backend.rto.ErrorRTO;
 import com.ecotrack.backend.rto.TrashTypeRTO;
@@ -23,7 +25,7 @@ public class TrashTypeService {
         // Check if trash type already exists
         TrashType trashTypeExisting = trashTypeRepository.findTrashTypeByDescription(createTrashTypeTO.getTrashTypeDescription());
         if (trashTypeExisting != null) {
-            return new BaseResponseRTO(null, new ErrorRTO("TrashType already exists: " + createTrashTypeTO.getTrashTypeDescription()));
+            throw new TrashTypeAlreadyExistsException("TrashType already exists: " + createTrashTypeTO.getTrashTypeDescription());
         }
 
         TrashType trashType = new TrashType();
@@ -39,7 +41,7 @@ public class TrashTypeService {
         // Check if trash type exists
         TrashType trashTypeExisting = trashTypeRepository.findTrashTypeByDescription(createTrashTypeTO.getTrashTypeDescription());
         if (trashTypeExisting == null) {
-            return new BaseResponseRTO(null, new ErrorRTO("Trash type does not exist: " + createTrashTypeTO.getTrashTypeDescription()));
+            throw new TrashTypeNotFoundException("TrashType not found: " + createTrashTypeTO.getTrashTypeDescription());
         }
 
         trashTypeRepository.delete(trashTypeExisting);
@@ -48,11 +50,12 @@ public class TrashTypeService {
     }
 
     public BaseResponseRTO getTrashTypeList() {
-        List<TrashTypeRTO> trashTypeRTOList = trashTypeRepository.findTrashTypeRTOList();
 
+        List<TrashTypeRTO> trashTypeRTOList = trashTypeRepository.findTrashTypeRTOList();
         if (ObjectUtils.isEmpty(trashTypeRTOList)) {
-            return new BaseResponseRTO(null, new ErrorRTO("No trash types found"));
+            throw new TrashTypeNotFoundException("TrashType list not found");
         }
+
         return new BaseResponseRTO(trashTypeRTOList, null);
 
     }

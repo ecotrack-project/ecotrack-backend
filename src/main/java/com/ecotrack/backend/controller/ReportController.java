@@ -1,7 +1,6 @@
 package com.ecotrack.backend.controller;
 
 import com.ecotrack.backend.rto.BaseResponseRTO;
-import com.ecotrack.backend.rto.ErrorRTO;
 import com.ecotrack.backend.service.ReportService;
 import com.ecotrack.backend.to.CreateReportTO;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -31,12 +30,8 @@ public class ReportController {
     @GetMapping("/list")
     public ResponseEntity<BaseResponseRTO> getReportList() {
 
-        try {
-            BaseResponseRTO response = reportService.getReportList();
-            return ResponseEntity.ok(response);
-        } catch (Exception e) {
-            return ResponseEntity.badRequest().body(new BaseResponseRTO(null, new ErrorRTO(e.getMessage())));
-        }
+        BaseResponseRTO response = reportService.getReportList();
+        return ResponseEntity.ok(response);
 
     }
 

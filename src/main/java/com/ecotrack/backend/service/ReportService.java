@@ -54,12 +54,12 @@ public class ReportService {
 
     }
 
-    public BaseResponseRTO getReportList() throws ReportNotFoundException {
+    public BaseResponseRTO getReportList() {
 
         List<ReportRTO> reportsToReturn = this.reportRepository.findReportList();
 
         if (reportsToReturn == null)
-            throw new ReportNotFoundException("Report not found.");
+            throw new ReportNotFoundException("Reports not found.");
 
         return new BaseResponseRTO(reportsToReturn, null);
 
