@@ -15,11 +15,9 @@ public class Notification {
     private Long id;
 
     @Column(name = "time")
-    @NotNull
     private Date time;
 
     @Column(name = "description")
-    @NotNull
     private String description;
 
     @ManyToOne

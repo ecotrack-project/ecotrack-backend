@@ -21,30 +21,23 @@ public class Trashcan {
     private Long id;
 
     @Column(name = "latitude")
-    @NotNull
     private double latitude;
 
     @Column(name = "longitude")
-    @NotNull
     private double longitude;
 
-    @NotNull
     @Column(name = "filling_level")
     private int fillingLevel;
 
-    @NotNull
     @Column(name = "battery_level")
     private int batteryLevel;
 
-    @NotNull
     @Column(name = "last_detection")
     private Date lastDetection;
 
-    @NotNull
     @Column(name = "last_notified")
     private Date lastNotified;
 
-    @NotNull
     @Column(name = "do_not_notify")
     private boolean doNotNotify;
 

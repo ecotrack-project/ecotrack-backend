@@ -18,7 +18,6 @@ public class TrashType {
     private Long id;
 
     @Column(name = "description")
-    @NotNull
     private String description;
 
     @OneToMany(mappedBy = "trashType")

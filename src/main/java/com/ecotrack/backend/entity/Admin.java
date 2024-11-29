@@ -24,19 +24,15 @@ public class Admin {
     private Long id;
 
     @Column(name = "name")
-    @NotNull
     private String name;
 
     @Column(name = "surname")
-    @NotNull
     private String surname;
 
     @Column(name = "email")
-    @NotNull
     private String email;
 
     @Column(name = "password")
-    @NotNull
     private String password;
 
     @OneToMany(mappedBy = "admin")

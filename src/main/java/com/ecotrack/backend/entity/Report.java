@@ -16,11 +16,9 @@ public class Report {
     private Long id;
 
     @Column(name = "user_email")
-    @NotNull
     private String userEmail;
 
     @Column(name = "description")
-    @NotNull
     private String description;
 
     @ManyToOne
