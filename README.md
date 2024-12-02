@@ -1,4 +1,4 @@
-# urbemunda2.0-backend
+# EcoTrack Backend
 we did it again. urbe munda is back. backend side.
 
 ## MySQL configuration (Windows)
