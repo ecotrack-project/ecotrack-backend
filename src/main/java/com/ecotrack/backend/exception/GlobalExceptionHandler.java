@@ -1,7 +1,9 @@
 package com.ecotrack.backend.exception;
 
 import com.ecotrack.backend.exception.admin.AdminAlreadyExistsException;
+import com.ecotrack.backend.exception.mail.MailException;
 import com.ecotrack.backend.exception.report.ReportNotFoundException;
+import com.ecotrack.backend.exception.trashcan.TrashcanNotFoundException;
 import com.ecotrack.backend.exception.type.TrashTypeAlreadyExistsException;
 import com.ecotrack.backend.exception.type.TrashTypeNotFoundException;
 import com.ecotrack.backend.exception.zone.ZoneNotFoundException;
@@ -13,6 +15,13 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 
 @ControllerAdvice
 public class GlobalExceptionHandler {
+
+    @ExceptionHandler(TrashcanNotFoundException.class)
+    public ResponseEntity<BaseResponseRTO> handleTrashcanNotFoundException(TrashcanNotFoundException e) {
+        return ResponseEntity
+                .status(404)
+                .body(new BaseResponseRTO(null, new ErrorRTO(e.getMessage())));
+    }
 
     @ExceptionHandler(TrashTypeNotFoundException.class)
     public ResponseEntity<BaseResponseRTO> handleTrashTypeNotFoundException(TrashTypeNotFoundException e) {
@@ -48,6 +57,14 @@ public class GlobalExceptionHandler {
                 .status(400)
                 .body(new BaseResponseRTO(null, new ErrorRTO(e.getMessage())));
     }
+
+    @ExceptionHandler(MailException.class)
+    public ResponseEntity<BaseResponseRTO> handleMailException(MailException e) {
+        return ResponseEntity
+                .status(200)
+                .body(new BaseResponseRTO(null, new ErrorRTO(e.getMessage())));
+    }
+
 
 
 }

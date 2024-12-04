@@ -18,11 +18,6 @@ public class ReportController {
     public ResponseEntity<BaseResponseRTO> createReport(@RequestBody CreateReportTO createReportTO) {
 
         BaseResponseRTO response = reportService.createReport(createReportTO);
-
-        if (response.getErrorRTO() != null) {
-            return ResponseEntity.badRequest().body(response);
-        }
-
         return ResponseEntity.ok(response);
 
     }

@@ -1,13 +1,14 @@
 package com.ecotrack.backend.service;
 
+import com.ecotrack.backend.entity.Trashcan;
+import com.ecotrack.backend.exception.mail.MailException;
+import com.ecotrack.backend.exception.trashcan.TrashcanNotFoundException;
 import com.ecotrack.backend.repository.ReportRepository;
 import com.ecotrack.backend.repository.TrashcanRepository;
-import com.fasterxml.jackson.core.JsonProcessingException;
 import com.ecotrack.backend.entity.Report;
 import com.ecotrack.backend.exception.report.ReportNotFoundException;
 import com.ecotrack.backend.producer.MessageProducer;
 import com.ecotrack.backend.rto.BaseResponseRTO;
-import com.ecotrack.backend.rto.ErrorRTO;
 import com.ecotrack.backend.rto.ReportRTO;
 import com.ecotrack.backend.to.CreateReportTO;
 import com.ecotrack.backend.to.MailTO;
@@ -30,10 +31,15 @@ public class ReportService {
 
     public BaseResponseRTO createReport(CreateReportTO createReportTO) {
 
+        Trashcan existingTrashcan = trashcanRepository.findTrashcanById(createReportTO.getTrashcanId());
+
+        if (existingTrashcan == null)
+            throw new TrashcanNotFoundException("Trashcan not found.");
+
         Report report = new Report();
         report.setUserEmail(createReportTO.getEmail());
         report.setDescription(createReportTO.getDescription());
-        report.setTrashcan(trashcanRepository.findTrashcanById(createReportTO.getTrashcanId()));
+        report.setTrashcan(existingTrashcan);
 
         reportRepository.save(report);
 
@@ -46,8 +52,8 @@ public class ReportService {
 
         try {
             messageProducer.sendMessage(mailTO);
-        } catch (JsonProcessingException e) {
-            return new BaseResponseRTO(null, new ErrorRTO("Error sending email"));
+        } catch (Exception e) {
+            throw new MailException("Report received correctly, but there was an error sending email.");
         }
 
         return new BaseResponseRTO("Report created", null);

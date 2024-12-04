@@ -5,6 +5,3 @@ public class AdminAlreadyExistsException extends RuntimeException {
         super(message);
     }
 }
-
-
-
