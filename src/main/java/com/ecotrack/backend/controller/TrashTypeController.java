@@ -3,6 +3,7 @@ package com.ecotrack.backend.controller;
 import com.ecotrack.backend.rto.BaseResponseRTO;
 import com.ecotrack.backend.service.TrashTypeService;
 import com.ecotrack.backend.to.CreateTrashTypeTO;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -15,7 +16,7 @@ public class TrashTypeController {
     private TrashTypeService trashTypeService;
 
     @PostMapping
-    public ResponseEntity<BaseResponseRTO> createTrashType(@RequestBody CreateTrashTypeTO createTrashTypeTO) {
+    public ResponseEntity<BaseResponseRTO> createTrashType(@RequestBody @Valid CreateTrashTypeTO createTrashTypeTO) {
 
         BaseResponseRTO response = trashTypeService.createTrashType(createTrashTypeTO);
         return ResponseEntity.ok(response);
@@ -23,7 +24,7 @@ public class TrashTypeController {
     }
 
     @DeleteMapping
-    public ResponseEntity<BaseResponseRTO> deleteTrashType(@RequestBody CreateTrashTypeTO createTrashTypeTO) {
+    public ResponseEntity<BaseResponseRTO> deleteTrashType(@RequestBody @Valid CreateTrashTypeTO createTrashTypeTO) {
 
         BaseResponseRTO response = trashTypeService.deleteTrashType(createTrashTypeTO);
         return ResponseEntity.ok(response);

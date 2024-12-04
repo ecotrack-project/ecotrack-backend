@@ -3,6 +3,7 @@ package com.ecotrack.backend.controller;
 import com.ecotrack.backend.rto.BaseResponseRTO;
 import com.ecotrack.backend.service.AdminService;
 import com.ecotrack.backend.to.CreateAdminTO;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -15,7 +16,7 @@ public class AdminController {
     private AdminService adminService;
 
     @PostMapping("/create")
-    public ResponseEntity<BaseResponseRTO> createAdmin(@RequestBody CreateAdminTO createAdminTO) {
+    public ResponseEntity<BaseResponseRTO> createAdmin(@RequestBody @Valid CreateAdminTO createAdminTO) {
 
         BaseResponseRTO response = this.adminService.createAdmin(createAdminTO);
         return ResponseEntity.ok(response);

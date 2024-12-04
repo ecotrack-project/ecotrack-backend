@@ -3,6 +3,7 @@ package com.ecotrack.backend.controller;
 import com.ecotrack.backend.rto.BaseResponseRTO;
 import com.ecotrack.backend.service.ReportService;
 import com.ecotrack.backend.to.CreateReportTO;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -15,7 +16,7 @@ public class ReportController {
     private ReportService reportService;
 
     @PostMapping("/create")
-    public ResponseEntity<BaseResponseRTO> createReport(@RequestBody CreateReportTO createReportTO) {
+    public ResponseEntity<BaseResponseRTO> createReport(@RequestBody @Valid CreateReportTO createReportTO) {
 
         BaseResponseRTO response = reportService.createReport(createReportTO);
         return ResponseEntity.ok(response);

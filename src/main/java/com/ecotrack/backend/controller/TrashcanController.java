@@ -5,6 +5,7 @@ import com.ecotrack.backend.rto.BaseResponseRTO;
 import com.ecotrack.backend.service.TrashcanService;
 import com.ecotrack.backend.to.CreateTrashcanTO;
 import com.ecotrack.backend.to.UpdateTrashcanTO;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -18,7 +19,7 @@ public class TrashcanController {
 
 
     @PostMapping("/create")
-    public ResponseEntity<BaseResponseRTO> createTrashcan(@RequestBody CreateTrashcanTO createTrashcanTO) {
+    public ResponseEntity<BaseResponseRTO> createTrashcan(@RequestBody @Valid CreateTrashcanTO createTrashcanTO) {
 
         BaseResponseRTO response = trashcanService.createTrashcan(createTrashcanTO);
         return ResponseEntity.ok(response);
@@ -27,7 +28,7 @@ public class TrashcanController {
 
 
     @PutMapping("/{trashcanId}")
-    public ResponseEntity<BaseResponseRTO> updateTrashcan(@PathVariable("trashcanId") Long trashcanId, @RequestBody UpdateTrashcanTO updateTrashcanTO) {
+    public ResponseEntity<BaseResponseRTO> updateTrashcan(@PathVariable("trashcanId") Long trashcanId, @RequestBody @Valid UpdateTrashcanTO updateTrashcanTO) {
 
         BaseResponseRTO response = trashcanService.updateTrashcan(trashcanId, updateTrashcanTO);
         return ResponseEntity.ok(response);
