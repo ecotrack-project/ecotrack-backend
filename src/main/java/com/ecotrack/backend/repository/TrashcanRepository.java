@@ -12,9 +12,25 @@ import java.util.List;
 public interface TrashcanRepository extends JpaRepository<Trashcan, Long> {
 
     @Query("SELECT t FROM Trashcan t WHERE t.id = :trashcanId")
-    Trashcan findTrashcanById(long trashcanId);
+    Trashcan findTrashcanById(Long trashcanId);
 
     @Query("SELECT new com.ecotrack.backend.rto.TrashcanRTO(t.id, t.latitude, t.longitude, t.fillingLevel, t.batteryLevel, s.description)" +
             "FROM Trashcan t JOIN t.trashType s")
     List<TrashcanRTO> findTrashcanRTOList();
+
+    @Query("SELECT new com.ecotrack.backend.rto.TrashcanRTO(t.id, t.latitude, t.longitude, t.fillingLevel, t.batteryLevel, s.description)" +
+            "FROM Trashcan t JOIN t.trashType s JOIN t.zone z " +
+            "WHERE z.id = :zoneId AND t.batteryLevel <= 20")
+    List<TrashcanRTO> findTrashcanRTOListByLowBatteryLevel(Long zoneId);
+
+    @Query("SELECT new com.ecotrack.backend.rto.TrashcanRTO(t.id, t.latitude, t.longitude, t.fillingLevel, t.batteryLevel, s.description)" +
+            "FROM Trashcan t JOIN t.trashType s JOIN t.zone z " +
+            "WHERE z.id = :zoneId AND t.fillingLevel >= 70 AND s.id = :trashTypeId")
+    List<TrashcanRTO> findTrashcanRTOListByZoneAndFillingLevelAndTrashType(Long zoneId, Long trashTypeId);
+
+    @Query("SELECT new com.ecotrack.backend.rto.TrashcanRTO(t.id, t.latitude, t.longitude, t.fillingLevel, t.batteryLevel, s.description)" +
+            "FROM Trashcan t JOIN t.trashType s JOIN t.zone z " +
+            "WHERE z.id = :zoneId AND s.id = :trashTypeId")
+    List<TrashcanRTO> findTrashcanRTOListByTrashType(Long zoneId, Long trashTypeId);
+
 }

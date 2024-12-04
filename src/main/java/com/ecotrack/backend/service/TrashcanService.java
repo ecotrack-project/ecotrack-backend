@@ -87,6 +87,18 @@ public class TrashcanService {
 
     }
 
+    public BaseResponseRTO getTrashcanListByTrashType(Long trashTypeId) {
+        Long zoneId = 1L;
+        List<TrashcanRTO> trashcans = trashcanRepository.findTrashcanRTOListByTrashType(zoneId, trashTypeId);
+
+        if (ObjectUtils.isEmpty(trashcans)) {
+            throw new TrashcanNotFoundException("No trashcan found");
+        }
+
+        return new BaseResponseRTO(trashcans, null);
+
+    }
+
 
     public BaseResponseRTO deleteTrashcan(Long trashcanId) {
 

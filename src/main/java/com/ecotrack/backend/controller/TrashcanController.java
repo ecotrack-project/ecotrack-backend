@@ -42,6 +42,15 @@ public class TrashcanController {
 
     }
 
+    @GetMapping("/list/{trashTypeId}")
+    public ResponseEntity<BaseResponseRTO> getTrashcanListByTrashType(@PathVariable("trashTypeId") Long trashTypeId) {
+
+        BaseResponseRTO response = trashcanService.getTrashcanListByTrashType(trashTypeId);
+        return ResponseEntity.ok(response);
+
+    }
+
+
 
     @DeleteMapping("/{trashcanId}")
     public ResponseEntity<BaseResponseRTO> deleteTrashcan(@PathVariable("trashcanId") Long trashcanId) {
