@@ -1,0 +1,19 @@
+package com.ecotrack.backend.exception.zone;
+
+import com.ecotrack.backend.rto.BaseResponseRTO;
+import com.ecotrack.backend.rto.ErrorRTO;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.ControllerAdvice;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+
+@ControllerAdvice
+public class ZoneExceptionHandler {
+
+    @ExceptionHandler(ZoneNotFoundException.class)
+    public ResponseEntity<BaseResponseRTO> handleZoneNotFoundException(ZoneNotFoundException e) {
+        return ResponseEntity
+                .status(404)
+                .body(new BaseResponseRTO(null, new ErrorRTO(e.getMessage())));
+    }
+
+}

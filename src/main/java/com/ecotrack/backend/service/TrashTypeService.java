@@ -1,11 +1,10 @@
 package com.ecotrack.backend.service;
 
 import com.ecotrack.backend.entity.TrashType;
-import com.ecotrack.backend.exception.type.TrashTypeAlreadyExistsException;
-import com.ecotrack.backend.exception.type.TrashTypeNotFoundException;
+import com.ecotrack.backend.exception.trashtype.TrashTypeAlreadyExistsException;
+import com.ecotrack.backend.exception.trashtype.TrashTypeNotFoundException;
 import com.ecotrack.backend.repository.TrashTypeRepository;
 import com.ecotrack.backend.rto.BaseResponseRTO;
-import com.ecotrack.backend.rto.ErrorRTO;
 import com.ecotrack.backend.rto.TrashTypeRTO;
 import com.ecotrack.backend.to.CreateTrashTypeTO;
 import org.springframework.beans.factory.annotation.Autowired;
