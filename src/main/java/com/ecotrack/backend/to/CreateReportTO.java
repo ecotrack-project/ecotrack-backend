@@ -1,5 +1,6 @@
 package com.ecotrack.backend.to;
 
+import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
@@ -11,9 +12,10 @@ import lombok.Getter;
 public class CreateReportTO {
 
     @NotEmpty(message = "The email must not be empty.")
+    @Email(message = "Insert a valid email address.")
     private String email;
 
-    @NotNull(message = "The trashcanId must not be null.")
+    @NotEmpty(message = "The name must not be empty.")
     private Long trashcanId;
 
     @NotEmpty(message = "The description must not be empty.")
