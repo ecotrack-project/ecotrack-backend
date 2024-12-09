@@ -51,7 +51,7 @@ class AuthenticateControllerDiffblueTest {
         assertTrue(statusCode instanceof HttpStatus);
         assertEquals("Error Credentials", ((BaseResponseRTO) body).getErrorRTO().getError());
         assertNull(((BaseResponseRTO) body).getResponse());
-        assertEquals(401, actualCreateAuthenticationTokenResult.getStatusCodeValue());
+        assertEquals(401, actualCreateAuthenticationTokenResult.getStatusCode().value());
         assertEquals(HttpStatus.UNAUTHORIZED, statusCode);
         assertTrue(actualCreateAuthenticationTokenResult.hasBody());
         assertTrue(actualCreateAuthenticationTokenResult.getHeaders().isEmpty());

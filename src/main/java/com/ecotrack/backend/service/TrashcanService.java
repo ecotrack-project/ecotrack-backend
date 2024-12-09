@@ -4,6 +4,7 @@ import com.ecotrack.backend.entity.TrashType;
 import com.ecotrack.backend.entity.Trashcan;
 import com.ecotrack.backend.entity.Zone;
 import com.ecotrack.backend.exception.trashcan.TrashcanNotFoundException;
+import com.ecotrack.backend.exception.trashcan.TrashcanPartiallyNotFoundException;
 import com.ecotrack.backend.exception.trashtype.TrashTypeNotFoundException;
 import com.ecotrack.backend.exception.zone.ZoneNotFoundException;
 import com.ecotrack.backend.repository.TrashTypeRepository;
@@ -12,10 +13,12 @@ import com.ecotrack.backend.rto.BaseResponseRTO;
 import com.ecotrack.backend.rto.TrashcanRTO;
 import com.ecotrack.backend.to.CreateTrashcanTO;
 import com.ecotrack.backend.to.UpdateTrashcanTO;
+import com.ecotrack.backend.validation.CheckErrors;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.util.ObjectUtils;
 
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
@@ -30,6 +33,9 @@ public class TrashcanService {
 
     @Autowired
     private ZoneService zoneService;
+
+    @Autowired
+    private CheckErrors checkErrors;
 
     public BaseResponseRTO updateTrashcan(Long trashcanId, UpdateTrashcanTO updateTrashcanTO) {
 
@@ -46,6 +52,53 @@ public class TrashcanService {
         trashcanRepository.save(trashcan);
 
         return new BaseResponseRTO("Trashcan updated with id: " + trashcanId, null);
+    }
+
+
+    public BaseResponseRTO updateTrashcanList(List<UpdateTrashcanTO> updateTrashcanTOList) {
+
+        List<Long> foundTrashcansId = new ArrayList<>();
+
+        for (UpdateTrashcanTO trashcanTO : updateTrashcanTOList) {
+
+            if (!checkErrors.isValid(trashcanTO)) {
+                continue;
+            }
+
+            Trashcan trashcan = trashcanRepository.findTrashcanById(trashcanTO.getTrashcanId());
+
+            if (ObjectUtils.isEmpty(trashcan)) {
+                continue;
+            }
+
+            foundTrashcansId.add(trashcanTO.getTrashcanId());
+            trashcan.setFillingLevel(trashcanTO.getFillingLevel());
+            trashcan.setBatteryLevel(trashcanTO.getBatteryLevel());
+            trashcan.setLastDetection(new Date(System.currentTimeMillis()));
+
+            trashcanRepository.save(trashcan);
+        }
+
+        // If all trashcans are not found
+        if (foundTrashcansId.isEmpty()) {
+            throw new TrashcanNotFoundException("Trashcans not found.");
+        }
+
+        // If some trashcans are not found (return 207 Multi-content status code)
+        if (foundTrashcansId.size() != updateTrashcanTOList.size()) {
+            StringBuilder foundTrashcansString = new StringBuilder();
+            for (Long trashcanId : foundTrashcansId) {
+                foundTrashcansString.append(trashcanId).append(", ");
+            }
+            throw new TrashcanPartiallyNotFoundException(
+                    "The following trashcans have been updated: " +
+                            foundTrashcansString.substring(0, foundTrashcansString.length() - 2) +
+                            ". Some trashcan update requests are not valid."
+            );
+        }
+
+        return new BaseResponseRTO("Trashcans correctly updated.", null);
+
     }
 
     public BaseResponseRTO createTrashcan(CreateTrashcanTO createTrashcanTO) {
@@ -109,6 +162,7 @@ public class TrashcanService {
 
         trashcanRepository.delete(trashcan);
 
-        return new BaseResponseRTO("Trashcan deleted with id: " + trashcanId, null);
+        return new BaseResponseRTO("Trashcan deleted with id: " + trashcanId + ".", null);
     }
+
 }

@@ -1,7 +1,5 @@
 package com.ecotrack.backend.exception.trashcan;
 
-import com.ecotrack.backend.exception.trashtype.TrashTypeAlreadyExistsException;
-import com.ecotrack.backend.exception.trashtype.TrashTypeNotFoundException;
 import com.ecotrack.backend.rto.BaseResponseRTO;
 import com.ecotrack.backend.rto.ErrorRTO;
 import org.springframework.http.ResponseEntity;
@@ -18,17 +16,10 @@ public class TrashcanExceptionHandler {
                 .body(new BaseResponseRTO(null, new ErrorRTO(e.getMessage())));
     }
 
-    @ExceptionHandler(TrashTypeNotFoundException.class)
-    public ResponseEntity<BaseResponseRTO> handleTrashTypeNotFoundException(TrashTypeNotFoundException e) {
+    @ExceptionHandler(TrashcanPartiallyNotFoundException.class)
+    public ResponseEntity<BaseResponseRTO> handleTrashcanPartiallyNotFoundException(TrashcanPartiallyNotFoundException e) {
         return ResponseEntity
-                .status(404)
-                .body(new BaseResponseRTO(null, new ErrorRTO(e.getMessage())));
-    }
-
-    @ExceptionHandler(TrashTypeAlreadyExistsException.class)
-    public ResponseEntity<BaseResponseRTO> handleTrashTypeAlreadyExistsException(TrashTypeAlreadyExistsException e) {
-        return ResponseEntity
-                .status(400)
+                .status(207)
                 .body(new BaseResponseRTO(null, new ErrorRTO(e.getMessage())));
     }
 

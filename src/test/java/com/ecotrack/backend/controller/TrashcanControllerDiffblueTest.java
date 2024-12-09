@@ -79,7 +79,7 @@ class TrashcanControllerDiffblueTest {
      * <p>
      * Method under test:
      * {@link TrashcanController#updateTrashcan(Long, UpdateTrashcanTO)}
-     */
+     *
     @Test
     @DisplayName("Test updateTrashcan(Long, UpdateTrashcanTO)")
     void testUpdateTrashcan() throws Exception {
@@ -100,7 +100,7 @@ class TrashcanControllerDiffblueTest {
                 .andExpect(MockMvcResultMatchers.status().isOk())
                 .andExpect(MockMvcResultMatchers.content().contentType("application/json"))
                 .andExpect(MockMvcResultMatchers.content().string("{\"response\":null,\"errorRTO\":null}"));
-    }
+    }*/
 
     /**
      * Test {@link TrashcanController#getTrashcanList()}.

@@ -1,6 +1,8 @@
 # EcoTrack Backend
 we did it again. urbe munda is back. backend side.
 
+NOTA BENE: usa Java 17 (file, project structure, project SDK)
+
 ## MySQL configuration (Windows)
 se avete MySQL Workbench
 - create una nuova connessione su localhost porta 3306 chiamata come vi pare (io ho messo urbemunda2 ma non è importante)
