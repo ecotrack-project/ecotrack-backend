@@ -1,6 +1,5 @@
 package com.ecotrack.backend;
 
-import com.ecotrack.backend.security.models.JwtTokenUtil;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.jms.annotation.EnableJms;
@@ -9,12 +8,11 @@ import org.springframework.jms.annotation.EnableJms;
 @EnableJms
 public class BackendApplication {
 
-	public static void main(String[] args) {
+    public static void main(String[] args) {
 
-		JwtTokenUtil jwtTokenUtil = new JwtTokenUtil();
+        SpringApplication.run(BackendApplication.class, args);
+        System.out.println("Server started...");
 
-		SpringApplication.run(BackendApplication.class, args);
-		System.out.println("Server started...");
-	}
+    }
 
 }

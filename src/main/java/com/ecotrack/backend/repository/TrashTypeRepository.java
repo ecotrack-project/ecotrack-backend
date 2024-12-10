@@ -14,7 +14,7 @@ public interface TrashTypeRepository extends JpaRepository<TrashType, Long> {
     @Query("SELECT t " +
             "FROM TrashType t " +
             "WHERE t.id = :trashTypeId")
-    TrashType findTrashTypeById(long trashTypeId);
+    TrashType findTrashTypeById(Long trashTypeId);
 
     @Query("SELECT t " +
             "FROM TrashType t " +

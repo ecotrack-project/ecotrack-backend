@@ -46,3 +46,8 @@ I messaggi ricevuti e inviati dal broker si basano su questo protocollo che cons
 Per problemi di mapping sul mailer, però, ho convertito l'oggetto (MailTO) in json e inviato come stringa, quindi riconvertito in MailTO sul mailer. Questo crea un problema di security per possibili injection (bisognerà aggiungere validazioni sull'email inserita dall'utente e sul messaggio della segnalazione)
 
 La configurazione generale è in application.properties.
+
+## Swagger - OpenAPI
+La documentazione delle API è generata automaticamente da Swagger.
+- una volta avviato il backend, andate su http://localhost:8080/swagger-ui.html per visualizzare l'interfaccia Swagger con tutte le API disponibili
+- la collection di Postman l'ho generata con lo stesso swagger, se volete vedere l'effettivo file json andate su http://localhost:8080/v3/api-docs

@@ -35,17 +35,17 @@ public class TrashTypeService {
 
     }
 
-    public BaseResponseRTO deleteTrashType(CreateTrashTypeTO createTrashTypeTO) {
+    public BaseResponseRTO deleteTrashType(Long trashtypeId) {
 
         // Check if trash type exists
-        TrashType trashTypeExisting = trashTypeRepository.findTrashTypeByDescription(createTrashTypeTO.getTrashTypeDescription());
+        TrashType trashTypeExisting = trashTypeRepository.findTrashTypeById(trashtypeId);
         if (trashTypeExisting == null) {
-            throw new TrashTypeNotFoundException("TrashType not found: " + createTrashTypeTO.getTrashTypeDescription());
+            throw new TrashTypeNotFoundException("TrashType not found");
         }
 
         trashTypeRepository.delete(trashTypeExisting);
 
-        return new BaseResponseRTO("TrashType deleted: " + createTrashTypeTO.getTrashTypeDescription(), null);
+        return new BaseResponseRTO("TrashType deleted", null);
     }
 
     public BaseResponseRTO getTrashTypeList() {

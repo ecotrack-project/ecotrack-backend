@@ -23,10 +23,10 @@ public class TrashTypeController {
 
     }
 
-    @DeleteMapping
-    public ResponseEntity<BaseResponseRTO> deleteTrashType(@RequestBody @Valid CreateTrashTypeTO createTrashTypeTO) {
+    @DeleteMapping("/{trashtypeId}")
+    public ResponseEntity<BaseResponseRTO> deleteTrashType(@RequestParam("trashtypeId") Long trashtypeId) {
 
-        BaseResponseRTO response = trashTypeService.deleteTrashType(createTrashTypeTO);
+        BaseResponseRTO response = trashTypeService.deleteTrashType(trashtypeId);
         return ResponseEntity.ok(response);
 
     }
