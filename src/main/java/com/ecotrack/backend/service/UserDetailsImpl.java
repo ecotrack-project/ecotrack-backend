@@ -1,11 +1,11 @@
-
 package com.ecotrack.backend.service;
-import com.ecotrack.backend.entity.Admin;
 
+import com.ecotrack.backend.entity.Admin;
 import lombok.Getter;
 import lombok.Setter;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
+
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -15,9 +15,8 @@ import java.util.List;
 public class UserDetailsImpl implements UserDetails {
 
     protected Long idAdmin;
-    private String email;
     protected String password;
-
+    private String email;
     private List<GrantedAuthority> authorities = new ArrayList<>();
 
     // Costruttore vuoto
@@ -36,7 +35,6 @@ public class UserDetailsImpl implements UserDetails {
     public Collection<? extends GrantedAuthority> getAuthorities() {
         return this.authorities;
     }
-
 
 
     @Override

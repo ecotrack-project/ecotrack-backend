@@ -28,6 +28,7 @@ public class RouteService {
         return new BaseResponseRTO(trashcans, null);
 
     }
+
     public BaseResponseRTO getTrashcanListRoutebyLowBatteryLevel(Long zoneId) {
         List<TrashcanRTO> trashcans = trashcanRepository.findTrashcanRTOListByLowBatteryLevel(zoneId);
 

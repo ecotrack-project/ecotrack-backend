@@ -5,9 +5,6 @@ import com.ecotrack.backend.entity.Trashcan;
 import com.ecotrack.backend.producer.MessageProducer;
 import com.ecotrack.backend.repository.AdminRepository;
 import com.ecotrack.backend.repository.TrashcanRepository;
-import com.ecotrack.backend.rto.AdminRTO;
-import com.ecotrack.backend.rto.TrashcanRTO;
-import com.ecotrack.backend.service.TrashcanService;
 import com.ecotrack.backend.to.MailTO;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,8 +13,6 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
-import java.time.LocalDateTime;
-import java.time.chrono.ChronoLocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
 

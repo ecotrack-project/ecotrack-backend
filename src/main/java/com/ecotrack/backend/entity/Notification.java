@@ -2,7 +2,6 @@ package com.ecotrack.backend.entity;
 
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotNull;
 
 import java.util.Date;
 

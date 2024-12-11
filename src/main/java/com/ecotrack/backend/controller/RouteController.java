@@ -2,7 +2,6 @@ package com.ecotrack.backend.controller;
 
 import com.ecotrack.backend.rto.BaseResponseRTO;
 import com.ecotrack.backend.service.RouteService;
-import com.ecotrack.backend.service.TrashcanService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -13,7 +12,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/routes")
-    public class RouteController {
+public class RouteController {
     @Autowired
     private RouteService routeService;
 

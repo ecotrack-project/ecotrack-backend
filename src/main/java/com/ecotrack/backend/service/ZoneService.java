@@ -2,7 +2,10 @@ package com.ecotrack.backend.service;
 
 import com.ecotrack.backend.entity.Zone;
 import com.ecotrack.backend.repository.ZoneRepository;
-import org.locationtech.jts.geom.*;
+import org.locationtech.jts.geom.Coordinate;
+import org.locationtech.jts.geom.GeometryFactory;
+import org.locationtech.jts.geom.Point;
+import org.locationtech.jts.geom.Polygon;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

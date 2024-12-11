@@ -78,7 +78,7 @@ public class ReportService {
     private String sanitizeDescription(String description) {
         // Rimuove i caratteri < > \ /
         String output = description.replaceAll("[<>\"/']", "");
-        return output.equals("")? "empty-message" : output;
+        return output.equals("") ? "empty-message" : output;
     }
 
 

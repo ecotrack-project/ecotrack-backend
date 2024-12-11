@@ -1,9 +1,9 @@
 package com.ecotrack.backend.security.models;
+
 import java.io.Serializable;
 
 
-
-public class AuthenticationResponse implements Serializable{
+public class AuthenticationResponse implements Serializable {
 
     private final String jwt;
     private final Long adminId;
@@ -11,7 +11,7 @@ public class AuthenticationResponse implements Serializable{
     //costruttore
     public AuthenticationResponse(String jwt, Long adminId) {
         this.jwt = jwt;
-        this.adminId=adminId;
+        this.adminId = adminId;
 
     }
 
@@ -19,6 +19,9 @@ public class AuthenticationResponse implements Serializable{
     public String getJwt() {
         return jwt;
     }
-    public Long getAdminId() {return adminId;}
+
+    public Long getAdminId() {
+        return adminId;
+    }
 
 }

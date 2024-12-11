@@ -1,9 +1,11 @@
 package com.ecotrack.backend.security.filters;
+
 import com.ecotrack.backend.security.models.JwtTokenUtil;
-
 import com.ecotrack.backend.service.AdminService;
-
-
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -13,10 +15,6 @@ import org.springframework.security.web.authentication.WebAuthenticationDetailsS
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
-import jakarta.servlet.FilterChain;
-import jakarta.servlet.ServletException;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
 
@@ -29,14 +27,11 @@ public class JwtTokenFilter extends OncePerRequestFilter {
     private String tokenJwt;   // conservo questo token perche mi serve per il metodo post report
 
 
-
-
     @Autowired
     public JwtTokenFilter(JwtTokenUtil jwtTokenUtil, AdminService adminService) {
         this.jwtTokenUtil = jwtTokenUtil;
         this.adminService = adminService;
     }
-
 
 
     @Override
@@ -74,9 +69,9 @@ public class JwtTokenFilter extends OncePerRequestFilter {
             // Get user identity and set it on the spring security context
             UserDetails userDetails = this.adminService.loadUserByUsername(email);
 
-            if (this.jwtTokenUtil.validateToken(jwtToken, userDetails) ) {
+            if (this.jwtTokenUtil.validateToken(jwtToken, userDetails)) {
 
-                 setTokenJwt(jwtToken); // set la variabile
+                setTokenJwt(jwtToken); // set la variabile
                 UsernamePasswordAuthenticationToken usernamePassAuthToken = new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
                 usernamePassAuthToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
                 SecurityContextHolder.getContext().setAuthentication(usernamePassAuthToken);
@@ -89,8 +84,6 @@ public class JwtTokenFilter extends OncePerRequestFilter {
 
         filterChain.doFilter(request, response);
     }
-
-
 
 
     //Getter & setter

@@ -1,9 +1,10 @@
 package com.ecotrack.backend.to;
 
-import jakarta.validation.constraints.*;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
-import org.springframework.format.annotation.NumberFormat;
 
 @AllArgsConstructor
 @Getter
