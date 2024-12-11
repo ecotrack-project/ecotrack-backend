@@ -71,6 +71,10 @@ public class TrashcanService {
                 continue;
             }
 
+            if (trashcanTO.getBatteryLevel() < 10) {
+                // TODO: send email to the admin of that zone but only if the last email was sent more than 3 days ago
+            }
+
             foundTrashcansId.add(trashcanTO.getTrashcanId());
             trashcan.setFillingLevel(trashcanTO.getFillingLevel());
             trashcan.setBatteryLevel(trashcanTO.getBatteryLevel());
@@ -164,5 +168,6 @@ public class TrashcanService {
 
         return new BaseResponseRTO("Trashcan deleted with id: " + trashcanId + ".", null);
     }
+
 
 }

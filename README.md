@@ -51,3 +51,4 @@ La configurazione generale è in application.properties.
 La documentazione delle API è generata automaticamente da Swagger.
 - una volta avviato il backend, andate su http://localhost:8080/swagger-ui.html per visualizzare l'interfaccia Swagger con tutte le API disponibili
 - la collection di Postman l'ho generata con lo stesso swagger, se volete vedere l'effettivo file json andate su http://localhost:8080/v3/api-docs
+- le chiamate potete testarle anche dallo swagger direttamente, molto comoda come cosa, senza usare postman

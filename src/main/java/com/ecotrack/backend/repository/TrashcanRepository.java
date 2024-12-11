@@ -6,6 +6,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
+import java.util.Date;
 import java.util.List;
 
 @Repository
@@ -33,4 +34,6 @@ public interface TrashcanRepository extends JpaRepository<Trashcan, Long> {
             "WHERE z.id = :zoneId AND s.id = :trashTypeId")
     List<TrashcanRTO> findTrashcanRTOListByTrashType(Long zoneId, Long trashTypeId);
 
+    @Query("SELECT t FROM Trashcan t")
+    List<Trashcan> findAllTrashcans();
 }
