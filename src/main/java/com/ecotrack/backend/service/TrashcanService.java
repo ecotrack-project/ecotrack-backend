@@ -37,24 +37,6 @@ public class TrashcanService {
     @Autowired
     private CheckErrors checkErrors;
 
-    public BaseResponseRTO updateTrashcan(Long trashcanId, UpdateTrashcanTO updateTrashcanTO) {
-
-        Trashcan trashcan = trashcanRepository.findTrashcanById(trashcanId);
-
-        if (ObjectUtils.isEmpty(trashcan)) {
-            throw new TrashcanNotFoundException("Trashcan not found.");
-        }
-
-        trashcan.setFillingLevel(updateTrashcanTO.getFillingLevel());
-        trashcan.setBatteryLevel(updateTrashcanTO.getBatteryLevel());
-        trashcan.setLastDetection(new Date(System.currentTimeMillis()));
-
-        trashcanRepository.save(trashcan);
-
-        return new BaseResponseRTO("Trashcan updated with id: " + trashcanId, null);
-    }
-
-
     public BaseResponseRTO updateTrashcanList(List<UpdateTrashcanTO> updateTrashcanTOList) {
 
         List<Long> foundTrashcansId = new ArrayList<>();
@@ -69,10 +51,6 @@ public class TrashcanService {
 
             if (ObjectUtils.isEmpty(trashcan)) {
                 continue;
-            }
-
-            if (trashcanTO.getBatteryLevel() < 10) {
-                // TODO: send email to the admin of that zone but only if the last email was sent more than 3 days ago
             }
 
             foundTrashcansId.add(trashcanTO.getTrashcanId());
