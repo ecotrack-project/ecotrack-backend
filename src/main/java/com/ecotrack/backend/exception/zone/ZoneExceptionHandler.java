@@ -12,7 +12,7 @@ public class ZoneExceptionHandler {
     @ExceptionHandler(ZoneNotFoundException.class)
     public ResponseEntity<BaseResponseRTO> handleZoneNotFoundException(ZoneNotFoundException e) {
         return ResponseEntity
-                .status(404)
+                .status(400)
                 .body(new BaseResponseRTO(null, new ErrorRTO(e.getMessage())));
     }
 

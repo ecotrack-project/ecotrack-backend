@@ -1,8 +1,7 @@
 package com.ecotrack.backend.to;
 
 
-import jakarta.validation.constraints.NotEmpty;
-import jakarta.validation.constraints.Pattern;
+import com.ecotrack.backend.validation.CoordinateDoubleConstraint;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 
@@ -10,21 +9,12 @@ import lombok.Getter;
 @Getter
 public class CreateTrashcanTO {
 
-    @NotEmpty(message = "The latitude must not be empty.")
-    @Pattern(
-            regexp = "^\\d+(\\.\\d{1,20})?$",
-            message = "Latitude must have at most 20 decimal digits."
-    )
-    private double latitude;
+    @CoordinateDoubleConstraint(message = "Insert a valid latitude.")
+    private Double latitude;
 
-    @NotEmpty(message = "The longitude must not be empty.")
-    @Pattern(
-            regexp = "^\\d+(\\.\\d{1,20})?$",
-            message = "Longitude must have at most 20 decimal digits."
-    )
-    private double longitude;
+    @CoordinateDoubleConstraint(message = "Insert a valid longitude.")
+    private Double longitude;
 
-    @NotEmpty(message = "The trash type id must not be empty.")
     private Long trashTypeId;
 
 }

@@ -8,6 +8,7 @@ import com.ecotrack.backend.repository.TrashcanRepository;
 import com.ecotrack.backend.to.MailTO;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jms.UncategorizedJmsException;
 import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
@@ -35,7 +36,7 @@ public class NotAvailableTrashcanChecker {
         System.out.println("Checking for not available trashcans");
         List<Trashcan> trashcans = trashcanRepository.findAllTrashcans();
 
-        for (Trashcan trashcan: trashcans) {
+        for (Trashcan trashcan : trashcans) {
 
             // If the trashcan has been updated in the last 24 hours, skip it
             // Checks if 1 day ago is before the last detection and if so skips the trashcan
@@ -46,7 +47,7 @@ public class NotAvailableTrashcanChecker {
 
             List<Admin> admins = adminRepository.findAdminListByTrashcanId(trashcan.getId());
 
-            for (Admin admin: admins){
+            for (Admin admin : admins) {
                 MailTO mailTO = new MailTO(
                         admin.getEmail(),
                         "Trashcan not available",
@@ -59,7 +60,8 @@ public class NotAvailableTrashcanChecker {
 
                 try {
                     messageProducer.sendMessage(mailTO);
-                } catch (JsonProcessingException ignored) {}
+                } catch (JsonProcessingException | UncategorizedJmsException ignored) {
+                }
             }
 
         }
