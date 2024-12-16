@@ -1,9 +1,6 @@
 package com.ecotrack.backend.to;
 
-import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.NotEmpty;
-import jakarta.validation.constraints.Pattern;
-import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.*;
 import lombok.Data;
 
 @Data
@@ -28,5 +25,8 @@ public class CreateAdminTO {
             message = "La password deve contenere almeno una lettera maiuscola, una lettera minuscola, un numero e un carattere speciale."
     )
     private String password;
+
+    // TODO: validare la zona
+    private int zone;
 
 }

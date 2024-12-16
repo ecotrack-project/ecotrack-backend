@@ -1,9 +1,12 @@
 package com.ecotrack.backend.service;
 
 import com.ecotrack.backend.entity.Admin;
+import com.ecotrack.backend.entity.Zone;
 import com.ecotrack.backend.exception.admin.AdminAlreadyExistsException;
 import com.ecotrack.backend.exception.admin.AdminNotFoundException;
+import com.ecotrack.backend.exception.zone.ZoneNotFoundException;
 import com.ecotrack.backend.repository.AdminRepository;
+import com.ecotrack.backend.repository.ZoneRepository;
 import com.ecotrack.backend.rto.AdminRTO;
 import com.ecotrack.backend.rto.BaseResponseRTO;
 import com.ecotrack.backend.to.CreateAdminTO;
@@ -24,6 +27,9 @@ public class AdminService implements UserDetailsService {
     @Autowired
     private AdminRepository adminRepository;
 
+    @Autowired
+    private ZoneRepository zoneRepository;
+
 
     public BaseResponseRTO createAdmin(CreateAdminTO createAdminTO) {
 
@@ -33,11 +39,18 @@ public class AdminService implements UserDetailsService {
             throw new AdminAlreadyExistsException("Email already in use");
         }
 
+        Zone adminZone = zoneRepository.findZoneById((long) createAdminTO.getZone());
+
+        if (adminZone == null) {
+            throw new ZoneNotFoundException("Insert a valid zone between 1 and 8");
+        }
+
         Admin admin = new Admin();
         admin.setName(createAdminTO.getName());
         admin.setSurname(createAdminTO.getSurname());
         admin.setEmail(createAdminTO.getEmail());
         admin.setPassword(passwordEncoder().encode(createAdminTO.getPassword()));
+        admin.setZone(adminZone);
 
         this.adminRepository.save(admin);
 
