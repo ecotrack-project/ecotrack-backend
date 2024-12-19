@@ -18,6 +18,7 @@ public class MailTO {
     @Size(max = 255, message = "The subject must be between 1 and 255 characters.")
     private String subject;
 
+    @Size(max = 255, message = "The body must be between 1 and 255 characters.")
     private String body;
 
 }

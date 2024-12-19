@@ -26,7 +26,8 @@ public class CreateAdminTO {
     )
     private String password;
 
-    // TODO: validare la zona
+    @Min(value = 1, message = "The zone must be between 1 and 8.")
+    @Max(value = 8, message = "The zone must be between 1 and 8.")
     private int zone;
 
 }

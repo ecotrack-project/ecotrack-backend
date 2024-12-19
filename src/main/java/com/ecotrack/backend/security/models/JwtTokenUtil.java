@@ -12,6 +12,9 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 
 import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
@@ -21,13 +24,17 @@ import java.util.function.Function;
 @Service
 public class JwtTokenUtil {
 
-    //private final String SECRET_KEY = "jwt.private.key";
-    private final String SECRET_KEY = String.valueOf(new File("../../private.key"));
     @Autowired
     private AdminService adminService;
 
     public String getSECRET_KEY() {
-        return SECRET_KEY;
+
+        byte[] keyBytes = new byte[0];
+        try {
+            keyBytes = Files.readAllBytes(Paths.get("src/main/java/com/ecotrack/backend/private.key"));
+        } catch (IOException ignored) {}
+        
+        return new String(keyBytes).trim();
     }
 
 
@@ -58,7 +65,7 @@ public class JwtTokenUtil {
 
 
     private Claims extractAllClaims(String token) {
-        return Jwts.parser().setSigningKey(SECRET_KEY).parseClaimsJws(token).getBody();
+        return Jwts.parser().setSigningKey(this.getSECRET_KEY()).parseClaimsJws(token).getBody();
     }
 
     private Boolean isTokenExpired(String token) {
@@ -69,7 +76,7 @@ public class JwtTokenUtil {
     // Metodo che crea un JWT prendendo un user
     public String generateToken(UserDetailsImpl adminDetails) {
         Map<String, Object> claims = new HashMap<>();
-        claims.put("idAdmin", adminDetails.getIdAdmin());  /** NON SERVE PIU*/
+        claims.put("idAdmin", adminDetails.getIdAdmin());
         Map<String, Object> header_token = new HashMap<>();
         header_token.put("typ", "JWT");
         return createToken(claims, header_token, adminDetails.getUsername());
@@ -77,9 +84,13 @@ public class JwtTokenUtil {
 
 
     private String createToken(Map<String, Object> claims, Map<String, Object> header_token, String subject) {
-        return Jwts.builder().setClaims(claims).setHeader(header_token).setSubject(subject).setIssuedAt(new Date(System.currentTimeMillis()))
+        return Jwts.builder()
+                .setClaims(claims)
+                .setHeader(header_token)
+                .setSubject(subject)
+                .setIssuedAt(new Date(System.currentTimeMillis()))
                 .setExpiration(new Date(System.currentTimeMillis() + 180 * 60 * 10 * 1000))  // current time + 3600sec =  current time + 1Hour
-                .signWith(SignatureAlgorithm.HS256, SECRET_KEY).compact();
+                .signWith(SignatureAlgorithm.HS256, this.getSECRET_KEY()).compact();
     }
 
     public Boolean validateToken(String token, UserDetails userDetails) {
