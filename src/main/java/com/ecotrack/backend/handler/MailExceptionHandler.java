@@ -1,5 +1,6 @@
-package com.ecotrack.backend.exception.admin;
+package com.ecotrack.backend.handler;
 
+import com.ecotrack.backend.exception.mail.MailException;
 import com.ecotrack.backend.rto.BaseResponseRTO;
 import com.ecotrack.backend.rto.ErrorRTO;
 import org.springframework.http.ResponseEntity;
@@ -7,12 +8,12 @@ import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 
 @ControllerAdvice
-public class AdminExceptionHandler {
+public class MailExceptionHandler {
 
-    @ExceptionHandler(AdminAlreadyExistsException.class)
-    public ResponseEntity<BaseResponseRTO> handleAdminAlreadyExistsException(AdminAlreadyExistsException e) {
+    @ExceptionHandler(MailException.class)
+    public ResponseEntity<BaseResponseRTO> handleMailException(MailException e) {
         return ResponseEntity
-                .status(400)
+                .status(202)
                 .body(new BaseResponseRTO(null, new ErrorRTO(e.getMessage())));
     }
 

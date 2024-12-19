@@ -1,5 +1,6 @@
-package com.ecotrack.backend.exception.mail;
+package com.ecotrack.backend.handler;
 
+import com.ecotrack.backend.exception.zone.ZoneNotFoundException;
 import com.ecotrack.backend.rto.BaseResponseRTO;
 import com.ecotrack.backend.rto.ErrorRTO;
 import org.springframework.http.ResponseEntity;
@@ -7,12 +8,12 @@ import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 
 @ControllerAdvice
-public class MailExceptionHandler {
+public class ZoneExceptionHandler {
 
-    @ExceptionHandler(MailException.class)
-    public ResponseEntity<BaseResponseRTO> handleMailException(MailException e) {
+    @ExceptionHandler(ZoneNotFoundException.class)
+    public ResponseEntity<BaseResponseRTO> handleZoneNotFoundException(ZoneNotFoundException e) {
         return ResponseEntity
-                .status(202)
+                .status(400)
                 .body(new BaseResponseRTO(null, new ErrorRTO(e.getMessage())));
     }
 

@@ -33,7 +33,7 @@ public class JwtTokenUtil {
         try {
             keyBytes = Files.readAllBytes(Paths.get("src/main/java/com/ecotrack/backend/private.key"));
         } catch (IOException ignored) {}
-        
+
         return new String(keyBytes).trim();
     }
 

@@ -1,5 +1,7 @@
-package com.ecotrack.backend.exception.trashtype;
+package com.ecotrack.backend.handler;
 
+import com.ecotrack.backend.exception.trashtype.TrashTypeAlreadyExistsException;
+import com.ecotrack.backend.exception.trashtype.TrashTypeNotFoundException;
 import com.ecotrack.backend.rto.BaseResponseRTO;
 import com.ecotrack.backend.rto.ErrorRTO;
 import org.springframework.http.ResponseEntity;

@@ -1,4 +1,4 @@
-package com.ecotrack.backend.exception.validation;
+package com.ecotrack.backend.handler;
 
 import com.ecotrack.backend.rto.BaseResponseRTO;
 import com.ecotrack.backend.rto.ErrorRTO;

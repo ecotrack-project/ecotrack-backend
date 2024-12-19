@@ -17,7 +17,7 @@ public class ZoneService {
     @Autowired
     private ZoneRepository zoneRepository;
 
-    public Zone findZoneByCoordinate(double latitude, double longitude) {
+    public Zone findZoneByCoordinate(Double latitude, Double longitude) {
 
         List<Zone> zones = zoneRepository.findAll();
         for (Zone zone : zones) {
@@ -29,10 +29,10 @@ public class ZoneService {
 
     }
 
-    public boolean pointInZone(double latitude, double longitude, Polygon polygon) {
+    public boolean pointInZone(Double latitude, Double longitude, Polygon polygon) {
 
         GeometryFactory geometryFactory = new GeometryFactory();
-        Coordinate pointCoordinate = new Coordinate(latitude, longitude);
+        Coordinate pointCoordinate = new Coordinate(longitude, latitude);
         Point point = geometryFactory.createPoint(pointCoordinate);
 
         return polygon.contains(point);

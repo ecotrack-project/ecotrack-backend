@@ -1,5 +1,7 @@
-package com.ecotrack.backend.exception.trashcan;
+package com.ecotrack.backend.handler;
 
+import com.ecotrack.backend.exception.trashcan.TrashcanNotFoundException;
+import com.ecotrack.backend.exception.trashcan.TrashcanPartiallyNotFoundException;
 import com.ecotrack.backend.rto.BaseResponseRTO;
 import com.ecotrack.backend.rto.ErrorRTO;
 import org.springframework.http.ResponseEntity;

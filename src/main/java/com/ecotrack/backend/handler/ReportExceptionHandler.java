@@ -1,5 +1,6 @@
-package com.ecotrack.backend.exception.report;
+package com.ecotrack.backend.handler;
 
+import com.ecotrack.backend.exception.report.ReportNotFoundException;
 import com.ecotrack.backend.rto.BaseResponseRTO;
 import com.ecotrack.backend.rto.ErrorRTO;
 import org.springframework.http.ResponseEntity;
