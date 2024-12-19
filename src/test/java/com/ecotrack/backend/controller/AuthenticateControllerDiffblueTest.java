@@ -17,6 +17,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.BadCredentialsException;
 
 class AuthenticateControllerDiffblueTest {
+
     /**
      * Test
      * {@link AuthenticateController#createAuthenticationToken(AuthenticationRequest)}.
@@ -51,9 +52,10 @@ class AuthenticateControllerDiffblueTest {
         assertTrue(statusCode instanceof HttpStatus);
         assertEquals("Error Credentials", ((BaseResponseRTO) body).getErrorRTO().getError());
         assertNull(((BaseResponseRTO) body).getResponse());
-        assertEquals(401, actualCreateAuthenticationTokenResult.getStatusCode().value());
+        assertEquals(401, actualCreateAuthenticationTokenResult.getStatusCodeValue());
         assertEquals(HttpStatus.UNAUTHORIZED, statusCode);
         assertTrue(actualCreateAuthenticationTokenResult.hasBody());
         assertTrue(actualCreateAuthenticationTokenResult.getHeaders().isEmpty());
     }
+
 }

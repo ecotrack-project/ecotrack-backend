@@ -45,6 +45,7 @@ class AdminControllerDiffblueTest {
         createAdminTO.setName("Name");
         createAdminTO.setPassword("iloveyou");
         createAdminTO.setSurname("Doe");
+        createAdminTO.setZone(1);
         String content = (new ObjectMapper()).writeValueAsString(createAdminTO);
         MockHttpServletRequestBuilder requestBuilder = MockMvcRequestBuilders.post("/admin/create")
                 .contentType(MediaType.APPLICATION_JSON)
