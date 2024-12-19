@@ -9,12 +9,14 @@ import com.ecotrack.backend.exception.trashtype.TrashTypeNotFoundException;
 import com.ecotrack.backend.exception.zone.ZoneNotFoundException;
 import com.ecotrack.backend.repository.TrashTypeRepository;
 import com.ecotrack.backend.repository.TrashcanRepository;
+import com.ecotrack.backend.repository.ZoneRepository;
 import com.ecotrack.backend.rto.BaseResponseRTO;
 import com.ecotrack.backend.rto.TrashcanRTO;
 import com.ecotrack.backend.to.CreateTrashcanTO;
 import com.ecotrack.backend.to.UpdateTrashcanTO;
 import com.ecotrack.backend.validation.CheckErrors;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.util.ObjectUtils;
 
@@ -30,6 +32,9 @@ public class TrashcanService {
 
     @Autowired
     private TrashTypeRepository trashTypeRepository;
+
+    @Autowired
+    private ZoneRepository zoneRepository;
 
     @Autowired
     private ZoneService zoneService;
@@ -111,10 +116,22 @@ public class TrashcanService {
 
     public BaseResponseRTO getTrashcanList() {
 
+        if (this.userIsAuthenticated()) {
+
+            UserDetailsImpl userDetails = (UserDetailsImpl) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+            List<TrashcanRTO> trashcans = trashcanRepository.findTrashcanRTOListByAdminId(userDetails.getIdAdmin());
+
+            if (ObjectUtils.isEmpty(trashcans)) {
+                throw new TrashcanNotFoundException("No trashcan in this zone found.");
+            }
+
+            return new BaseResponseRTO(trashcans, null);
+        }
+
         List<TrashcanRTO> trashcans = trashcanRepository.findTrashcanRTOList();
 
         if (ObjectUtils.isEmpty(trashcans)) {
-            throw new TrashcanNotFoundException("No trashcan found");
+            throw new TrashcanNotFoundException("No trashcan found.");
         }
 
         return new BaseResponseRTO(trashcans, null);
@@ -147,5 +164,8 @@ public class TrashcanService {
         return new BaseResponseRTO("Trashcan deleted with id: " + trashcanId + ".", null);
     }
 
+    private boolean userIsAuthenticated() {
+        return SecurityContextHolder.getContext().getAuthentication().getPrincipal() instanceof UserDetailsImpl;
+    }
 
 }

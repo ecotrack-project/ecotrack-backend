@@ -35,4 +35,9 @@ public interface TrashcanRepository extends JpaRepository<Trashcan, Long> {
 
     @Query("SELECT t FROM Trashcan t")
     List<Trashcan> findAllTrashcans();
+
+    @Query("SELECT new com.ecotrack.backend.rto.TrashcanRTO(t.id, t.latitude, t.longitude, t.fillingLevel, t.batteryLevel, s.description)" +
+            "FROM Trashcan t JOIN t.trashType s JOIN t.zone z RIGHT JOIN z.admins a " +
+            "WHERE a.id = :idAdmin")
+    List<TrashcanRTO> findTrashcanRTOListByAdminId(Long idAdmin);
 }
