@@ -26,4 +26,4 @@ INSERT INTO admin (name, surname, email, password, zone_id) VALUES
 ('Salvatore', 'Gesualdo', 'salvigesualdo5@libero.it', '$2a$10$0dM1DYLXSiIgvYmCBhYsf.plSz6PxKP/3plxyVaPDhCZUb26P0Us2', 5),
 ('Salvatore', 'Gesualdo', 'salvigesualdo6@libero.it', '$2a$10$0dM1DYLXSiIgvYmCBhYsf.plSz6PxKP/3plxyVaPDhCZUb26P0Us2', 6),
 ('Salvatore', 'Gesualdo', 'salvigesualdo7@libero.it', '$2a$10$0dM1DYLXSiIgvYmCBhYsf.plSz6PxKP/3plxyVaPDhCZUb26P0Us2', 7),
-('Salvatore', 'Gesualdo', 'salvigesualdo8@libero.it', '$2a$10$0dM1DYLXSiIgvYmCBhYsf.plSz6PxKP/3plxyVaPDhCZUb26P0Us2', 8),
+('Salvatore', 'Gesualdo', 'salvigesualdo8@libero.it', '$2a$10$0dM1DYLXSiIgvYmCBhYsf.plSz6PxKP/3plxyVaPDhCZUb26P0Us2', 8);
