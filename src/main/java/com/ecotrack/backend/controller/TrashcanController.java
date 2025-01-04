@@ -51,7 +51,6 @@ public class TrashcanController {
 
     }
 
-
     @DeleteMapping("/{trashcanId}")
     public ResponseEntity<BaseResponseRTO> deleteTrashcan(@PathVariable("trashcanId") Long trashcanId) {
 

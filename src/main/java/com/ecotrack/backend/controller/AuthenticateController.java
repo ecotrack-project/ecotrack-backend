@@ -49,6 +49,7 @@ public class AuthenticateController {
             // Creo il Token JWT
             String jwt = this.jwtTokenUtil.generateToken(adminDetails);
             Long idAdmin = this.jwtTokenUtil.extractIdUser(jwtTokenUtil.extractEmail(jwt));
+            System.out.println("ID ADMIN: " + idAdmin);
             return ResponseEntity.ok(new AuthenticationResponse(jwt, idAdmin));
 
 

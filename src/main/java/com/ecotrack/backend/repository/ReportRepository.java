@@ -11,7 +11,9 @@ import java.util.List;
 @Repository
 public interface ReportRepository extends JpaRepository<Report, Long> {
 
-    @Query("SELECT new com.ecotrack.backend.rto.ReportRTO(r.userEmail, r.trashcan.id, r.description) FROM Report r")
-    List<ReportRTO> findReportList();
+    @Query("SELECT new com.ecotrack.backend.rto.ReportRTO(r.userEmail, r.trashcan.id, r.description) " +
+            "FROM Report r JOIN r.trashcan t JOIN t.zone z JOIN z.admins a " +
+            "WHERE a.id = :idAdmin")
+    List<ReportRTO> findReportListByAdminId(Long idAdmin);
 
 }

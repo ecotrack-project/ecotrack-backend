@@ -13,6 +13,7 @@ import com.ecotrack.backend.rto.ReportRTO;
 import com.ecotrack.backend.to.CreateReportTO;
 import com.ecotrack.backend.to.MailTO;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -65,7 +66,8 @@ public class ReportService {
 
     public BaseResponseRTO getReportList() {
 
-        List<ReportRTO> reportsToReturn = this.reportRepository.findReportList();
+        UserDetailsImpl userDetails = (UserDetailsImpl) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        List<ReportRTO> reportsToReturn = this.reportRepository.findReportListByAdminId(userDetails.getIdAdmin());
 
         if (reportsToReturn == null)
             throw new ReportNotFoundException("Reports not found.");
