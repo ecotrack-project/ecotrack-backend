@@ -13,10 +13,14 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/routes")
 public class RouteController {
+
     @Autowired
     private RouteService routeService;
 
-    //to do: bisogna verificare a backend la zona dell'amministratore che richiede la lista di trashcan pieni, attualmente è settata la zona 1 (vedere in TrashcanRepository)
+    /**
+     * Get the list of routes
+     * @return
+     */
     @GetMapping("/collect/{trashTypeId}")
     public ResponseEntity<BaseResponseRTO> getTrashcanListRoutebyFillingLevel(@PathVariable("trashTypeId") Long trashTypeId) {
 
@@ -25,6 +29,10 @@ public class RouteController {
 
     }
 
+    /**
+     * Get the list of routes
+     * @return
+     */
     @GetMapping("/lowbattery/{zoneId}")
     public ResponseEntity<BaseResponseRTO> getTrashcanListRoutebyLowBatteryLevel(@PathVariable("zoneId") Long zoneId) {
 

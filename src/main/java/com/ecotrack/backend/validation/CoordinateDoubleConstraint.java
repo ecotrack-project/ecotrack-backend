@@ -5,6 +5,9 @@ import jakarta.validation.Payload;
 
 import java.lang.annotation.*;
 
+/**
+ * Coordinate double constraint
+ */
 @Documented
 @Constraint(validatedBy = CoordinateDoubleValidator.class)
 @Target({ElementType.METHOD, ElementType.FIELD})

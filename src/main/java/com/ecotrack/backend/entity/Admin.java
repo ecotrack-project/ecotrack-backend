@@ -8,9 +8,8 @@ import lombok.Setter;
 import java.util.List;
 
 /**
- * The Class Admin.
+ * Admin entity
  */
-
 @Entity(name = "Admin")
 @Table(name = "admin")
 @NoArgsConstructor

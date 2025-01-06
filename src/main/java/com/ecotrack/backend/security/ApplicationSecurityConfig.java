@@ -29,6 +29,12 @@ public class ApplicationSecurityConfig {
     @Autowired
     private BCryptPasswordEncoder bCryptPasswordEncoder;
 
+    /**
+     * Configure AuthenticationManager with AdminService and BCryptPasswordEncoder
+     * @param http
+     * @return AuthenticationManager
+     * @throws Exception
+     */
     @Bean
     public AuthenticationManager authenticationManager(HttpSecurity http) throws Exception {
         AuthenticationManagerBuilder authenticationManagerBuilder = http.getSharedObject(AuthenticationManagerBuilder.class);
@@ -36,6 +42,12 @@ public class ApplicationSecurityConfig {
         return authenticationManagerBuilder.build();
     }
 
+    /**
+     * Configure SecurityFilterChain with HttpSecurity: disable CSRF, permit all requests to /authenticate/**, /report/create, /trashcan/list, /v3/api-docs/**, /swagger-ui/**
+     * @param http
+     * @return SecurityFilterChain
+     * @throws Exception
+     */
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         return http

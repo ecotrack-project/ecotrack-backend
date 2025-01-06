@@ -10,6 +10,11 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 @ControllerAdvice
 public class ValidationExceptionHandler {
 
+    /**
+     * Handle MethodArgumentNotValidException
+     * @param e
+     * @return ResponseEntity<BaseResponseRTO>
+     */
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<BaseResponseRTO> handleMethodArgumentNotValidException(MethodArgumentNotValidException e) {
         String error = e.getBindingResult().getFieldErrors().get(0).getDefaultMessage();

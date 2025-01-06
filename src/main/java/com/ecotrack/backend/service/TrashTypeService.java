@@ -19,6 +19,11 @@ public class TrashTypeService {
     @Autowired
     private TrashTypeRepository trashTypeRepository;
 
+    /**
+     * Create trash type
+     * @param createTrashTypeTO
+     * @return BaseResponseRTO
+     */
     public BaseResponseRTO createTrashType(CreateTrashTypeTO createTrashTypeTO) {
 
         // Check if trash type already exists
@@ -35,6 +40,11 @@ public class TrashTypeService {
 
     }
 
+    /**
+     * Delete trash type by id
+     * @param trashtypeId
+     * @return BaseResponseRTO
+     */
     public BaseResponseRTO deleteTrashType(Long trashtypeId) {
 
         // Check if trash type exists
@@ -48,6 +58,10 @@ public class TrashTypeService {
         return new BaseResponseRTO("TrashType deleted", null);
     }
 
+    /**
+     * Get trash type list
+     * @return BaseResponseRTO
+     */
     public BaseResponseRTO getTrashTypeList() {
 
         List<TrashTypeRTO> trashTypeRTOList = trashTypeRepository.findTrashTypeRTOList();

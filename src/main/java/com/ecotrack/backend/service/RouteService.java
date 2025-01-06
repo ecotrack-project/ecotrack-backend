@@ -16,7 +16,11 @@ public class RouteService {
     @Autowired
     private TrashcanRepository trashcanRepository;
 
-    //un metodo BaseResponseRTO per ottenere la lista di cassonetti in base al livello di riempimento, all'id della zona e al tipo di rifiuto
+    /**
+     * Get trashcan list route by filling level
+     * @param trashTypeId
+     * @return BaseResponseRTO
+     */
     public BaseResponseRTO getTrashcanListRoutebyFillingLevel(Long trashTypeId) {
         Long zoneId = 1L;
         List<TrashcanRTO> trashcans = trashcanRepository.findTrashcanRTOListByZoneAndFillingLevelAndTrashType(zoneId, trashTypeId);
@@ -29,6 +33,11 @@ public class RouteService {
 
     }
 
+    /**
+     * Get trashcan list route by low battery level
+     * @param zoneId
+     * @return BaseResponseRTO
+     */
     public BaseResponseRTO getTrashcanListRoutebyLowBatteryLevel(Long zoneId) {
         List<TrashcanRTO> trashcans = trashcanRepository.findTrashcanRTOListByLowBatteryLevel(zoneId);
 

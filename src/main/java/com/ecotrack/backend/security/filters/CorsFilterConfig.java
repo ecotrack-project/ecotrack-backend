@@ -9,6 +9,10 @@ import org.springframework.web.filter.CorsFilter;
 @Configuration
 public class CorsFilterConfig {
 
+    /**
+     * Configure CorsFilter with UrlBasedCorsConfigurationSource
+     * @return CorsFilter
+     */
     @Bean
     public CorsFilter corsFilter() {
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();

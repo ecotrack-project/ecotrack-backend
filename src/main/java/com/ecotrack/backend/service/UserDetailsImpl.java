@@ -19,16 +19,17 @@ public class UserDetailsImpl implements UserDetails {
     private String email;
     private List<GrantedAuthority> authorities = new ArrayList<>();
 
-    // Costruttore vuoto
     public UserDetailsImpl() {
     }
 
-    // Costruttore
+    /**
+     * Constructor
+     * @param admin
+     */
     public UserDetailsImpl(Admin admin) {
         this.idAdmin = admin.getId();
         this.email = admin.getEmail();
         this.password = admin.getPassword();
-        //this.authorities.add(new SimpleGrantedAuthority("ADMIN"));
     }
 
     @Override

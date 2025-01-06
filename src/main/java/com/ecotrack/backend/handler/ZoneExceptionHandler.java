@@ -10,6 +10,11 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 @ControllerAdvice
 public class ZoneExceptionHandler {
 
+    /**
+     * Handle ZoneNotFoundException
+     * @param e
+     * @return ResponseEntity<BaseResponseRTO>
+     */
     @ExceptionHandler(ZoneNotFoundException.class)
     public ResponseEntity<BaseResponseRTO> handleZoneNotFoundException(ZoneNotFoundException e) {
         return ResponseEntity

@@ -19,6 +19,11 @@ public class TrashcanController {
     @Autowired
     private TrashcanService trashcanService;
 
+    /**
+     * Create a new trashcan
+     * @param createTrashcanTO
+     * @return BaseResponseRTO
+     */
     @PostMapping("/create")
     public ResponseEntity<BaseResponseRTO> createTrashcan(@RequestBody @Valid CreateTrashcanTO createTrashcanTO) {
 
@@ -27,6 +32,11 @@ public class TrashcanController {
 
     }
 
+    /**
+     * Update the list of trashcans
+     * @param updateTrashcanTOList
+     * @return BaseResponseRTO
+     */
     @PutMapping("/list")
     public ResponseEntity<BaseResponseRTO> updateTrashcanList(@RequestBody List<UpdateTrashcanTO> updateTrashcanTOList) {
 
@@ -35,6 +45,10 @@ public class TrashcanController {
 
     }
 
+    /**
+     * Get the list of trashcans
+     * @return BaseResponseRTO
+     */
     @GetMapping("/list")
     public ResponseEntity<BaseResponseRTO> getTrashcanList() {
 
@@ -43,6 +57,11 @@ public class TrashcanController {
 
     }
 
+    /**
+     * Get the list of trashcans by trash type
+     * @param trashTypeId
+     * @return BaseResponseRTO
+     */
     @GetMapping("/list/{trashTypeId}")
     public ResponseEntity<BaseResponseRTO> getTrashcanListByTrashType(@PathVariable("trashTypeId") Long trashTypeId) {
 
@@ -51,6 +70,11 @@ public class TrashcanController {
 
     }
 
+    /**
+     * Get the list of trashcans by trash type
+     * @param trashcanId
+     * @return BaseResponseRTO
+     */
     @DeleteMapping("/{trashcanId}")
     public ResponseEntity<BaseResponseRTO> deleteTrashcan(@PathVariable("trashcanId") Long trashcanId) {
 

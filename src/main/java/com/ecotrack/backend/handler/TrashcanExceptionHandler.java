@@ -11,6 +11,11 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 @ControllerAdvice
 public class TrashcanExceptionHandler {
 
+    /**
+     * Handle TrashcanNotFoundException
+     * @param e
+     * @return ResponseEntity<BaseResponseRTO>
+     */
     @ExceptionHandler(TrashcanNotFoundException.class)
     public ResponseEntity<BaseResponseRTO> handleTrashcanNotFoundException(TrashcanNotFoundException e) {
         return ResponseEntity
@@ -18,6 +23,11 @@ public class TrashcanExceptionHandler {
                 .body(new BaseResponseRTO(null, new ErrorRTO(e.getMessage())));
     }
 
+    /**
+     * Handle TrashcanPartiallyNotFoundException
+     * @param e
+     * @return ResponseEntity<BaseResponseRTO>
+     */
     @ExceptionHandler(TrashcanPartiallyNotFoundException.class)
     public ResponseEntity<BaseResponseRTO> handleTrashcanPartiallyNotFoundException(TrashcanPartiallyNotFoundException e) {
         return ResponseEntity

@@ -13,6 +13,11 @@ public class CheckErrors {
 
     public final Validator validator;
 
+    /**
+     * Check if the object is valid
+     * @param dto
+     * @return boolean
+     */
     public boolean isValid(Object dto) {
 
         Set<ConstraintViolation<Object>> errors = validator.validate(dto);

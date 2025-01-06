@@ -30,6 +30,11 @@ public class ReportService {
     @Autowired
     private MessageProducer messageProducer;
 
+    /**
+     * Create a new Report
+     * @param createReportTO
+     * @return BaseResponseRTO
+     */
     public BaseResponseRTO createReport(CreateReportTO createReportTO) {
 
         Trashcan existingTrashcan = trashcanRepository.findTrashcanById(createReportTO.getTrashcanId());
@@ -63,7 +68,10 @@ public class ReportService {
 
     }
 
-
+    /**
+     * Get the list of reports
+     * @return BaseResponseRTO
+     */
     public BaseResponseRTO getReportList() {
 
         UserDetailsImpl userDetails = (UserDetailsImpl) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
@@ -76,7 +84,11 @@ public class ReportService {
 
     }
 
-
+    /**
+     * Sanitize the description of the report
+     * @param description
+     * @return String
+     */
     private String sanitizeDescription(String description) {
         // Rimuove i caratteri < > \ /
         String output = description.replaceAll("[<>\"/']", "");

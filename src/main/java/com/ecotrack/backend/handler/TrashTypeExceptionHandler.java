@@ -11,6 +11,11 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 @ControllerAdvice
 public class TrashTypeExceptionHandler {
 
+    /**
+     * Handle TrashTypeNotFoundException
+     * @param e
+     * @return ResponseEntity<BaseResponseRTO>
+     */
     @ExceptionHandler(TrashTypeNotFoundException.class)
     public ResponseEntity<BaseResponseRTO> handleTrashTypeNotFoundException(TrashTypeNotFoundException e) {
         return ResponseEntity
@@ -18,6 +23,11 @@ public class TrashTypeExceptionHandler {
                 .body(new BaseResponseRTO(null, new ErrorRTO(e.getMessage())));
     }
 
+    /**
+     * Handle TrashTypeAlreadyExistsException
+     * @param e
+     * @return ResponseEntity<BaseResponseRTO>
+     */
     @ExceptionHandler(TrashTypeAlreadyExistsException.class)
     public ResponseEntity<BaseResponseRTO> handleTrashTypeAlreadyExistsException(TrashTypeAlreadyExistsException e) {
         return ResponseEntity

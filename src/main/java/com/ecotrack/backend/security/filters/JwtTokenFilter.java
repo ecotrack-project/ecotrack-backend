@@ -21,7 +21,6 @@ import java.io.IOException;
 @Component
 public class JwtTokenFilter extends OncePerRequestFilter {
 
-    //Field
     private final JwtTokenUtil jwtTokenUtil;
     private final AdminService adminService;
     private String tokenJwt;   // conservo questo token perche mi serve per il metodo post report
@@ -33,7 +32,14 @@ public class JwtTokenFilter extends OncePerRequestFilter {
         this.adminService = adminService;
     }
 
-
+    /**
+     * Filter that intercepts the request and checks if the token is valid
+     * @param request
+     * @param response
+     * @param filterChain
+     * @throws ServletException
+     * @throws IOException
+     */
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
 
@@ -43,27 +49,11 @@ public class JwtTokenFilter extends OncePerRequestFilter {
         String email = null;
         String jwtToken = null;
 
-       /* if (isEmpty(authHeader) || !authHeader.startsWith("Bearer ")) {
-            filterChain.doFilter(request, response);
-            return;
-        }*/
-
         if (authHeader != null && authHeader.startsWith("Bearer ")) {
             //jwtToken = authHeader.substring(7);
             jwtToken = authHeader.split(" ")[1].trim();
             email = this.jwtTokenUtil.extractEmail(jwtToken);
         }
-
-
-       /* NEW
-       // Get jwtToken token and validate
-        final String token = authHeader.split(" ")[1].trim();
-        UserDetails userDetails = this.userDetailsService.loadUserByUsername(email);
-        if (!jwtTokenUtil.validateToken(jwtToken, userDetails) ){
-            filterChain.doFilter(request, response);
-            return;
-        }*/
-
 
         if (email != null && SecurityContextHolder.getContext().getAuthentication() == null) {
             // Get user identity and set it on the spring security context
@@ -76,17 +66,12 @@ public class JwtTokenFilter extends OncePerRequestFilter {
                 usernamePassAuthToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
                 SecurityContextHolder.getContext().setAuthentication(usernamePassAuthToken);
 
-
             }
 
         }
-
-
         filterChain.doFilter(request, response);
     }
 
-
-    //Getter & setter
     public JwtTokenUtil getJwtTokenUtil() {
         return jwtTokenUtil;
     }

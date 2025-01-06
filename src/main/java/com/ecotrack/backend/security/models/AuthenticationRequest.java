@@ -8,7 +8,6 @@ public class AuthenticationRequest implements Serializable {
     private String email;
     private String password;
 
-    //need default constructor for JSON Parsing
     public AuthenticationRequest() {
     }
 
@@ -17,8 +16,6 @@ public class AuthenticationRequest implements Serializable {
         this.setPassword(password);
     }
 
-
-    //getter and setter
     public String getEmail() {
         return this.email;
     }

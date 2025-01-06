@@ -31,6 +31,11 @@ public class AdminService implements UserDetailsService {
     private ZoneRepository zoneRepository;
 
 
+    /**
+     * Create a new Admin
+     * @param createAdminTO
+     * @return BaseResponseRTO
+     */
     public BaseResponseRTO createAdmin(CreateAdminTO createAdminTO) {
 
         Admin alreadyExistingAdmin = this.adminRepository.findAdminByEmail(createAdminTO.getEmail());
@@ -59,6 +64,10 @@ public class AdminService implements UserDetailsService {
     }
 
 
+    /**
+     * Get the list of all Admins
+     * @return BaseResponseRTO
+     */
     public BaseResponseRTO getAdminRTOList() {
 
         List<AdminRTO> adminRTOList = this.adminRepository.findAdminRTOList();
@@ -71,33 +80,32 @@ public class AdminService implements UserDetailsService {
 
     }
 
-
-    // Prende un Admin dal Database
-    public Admin getAdmin(Long adminId) {
-        return this.adminRepository.findAdmin(adminId);
-    }
-
-
-    // Prende un Admin dal Database tramite l'email
-    public Admin getAdmin(String email) {
-        return this.adminRepository.findAdminByEmail(email);
-    }
-
-
-    // Prende l'id dell'Admin tramite l'email
+    /**
+     * Get the Admin id by email
+     * @param email
+     * @return Long
+     */
     public Long getIdAdmin(String email) {
         return this.adminRepository.findIdAdminByEmail(email);
     }
 
 
+    /**
+     * Return the BCryptPasswordEncoder, used to encode the password
+     * @return BCryptPasswordEncoder
+     */
     @Bean
-    // Serve per non conservare la password come una stringa nel database
     public BCryptPasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
 
-    // Metodo che ci fornisce l'Utente per l'autenticazione
+/**
+     * Load the user by email
+     * @param email
+     * @return UserDetailsImpl
+     * @throws UsernameNotFoundException
+     */
     @Override
     public UserDetailsImpl loadUserByUsername(String email) throws UsernameNotFoundException {
 

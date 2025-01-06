@@ -34,7 +34,11 @@ public class AuthenticateController {
     @Autowired
     private JwtTokenUtil jwtTokenUtil;
 
-    // Autenticazione con email e password
+    /**
+     * Create a new authentication token
+     * @param authRequest
+     * @return ResponseEntity<Object>
+     */
     @PostMapping("/login")
     public ResponseEntity<Object> createAuthenticationToken(@RequestBody @Valid AuthenticationRequest authRequest) {
 

@@ -30,6 +30,9 @@ public class NotAvailableOrLowBatteryTrashcansChecker {
     @Autowired
     private MessageProducer messageProducer;
 
+    /**
+     * Checks for trashcans that have not been updated in the last 24 hours or have low battery and sends an email to the admins
+     */
     @Scheduled(fixedRate = 86400000) // 1 day
     public void checkNotAvailableOrLowBatteryTrashcans() {
 

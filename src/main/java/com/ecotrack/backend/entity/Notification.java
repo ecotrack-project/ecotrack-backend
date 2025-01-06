@@ -5,6 +5,9 @@ import jakarta.persistence.*;
 
 import java.util.Date;
 
+/**
+ * Notification entity
+ */
 @Entity(name = "Notification")
 @Table(name = "notification")
 public class Notification {

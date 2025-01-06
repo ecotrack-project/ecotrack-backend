@@ -8,6 +8,9 @@ import lombok.Setter;
 import java.util.Date;
 import java.util.List;
 
+/**
+ * Trashcan entity
+ */
 @Entity(name = "Trashcan")
 @Table(name = "trashcan")
 @NoArgsConstructor

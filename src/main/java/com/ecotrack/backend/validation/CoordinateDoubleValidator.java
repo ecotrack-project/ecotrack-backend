@@ -11,6 +11,12 @@ public class CoordinateDoubleValidator implements ConstraintValidator<Coordinate
         ConstraintValidator.super.initialize(constraintAnnotation);
     }
 
+    /**
+     * Check if the value is valid
+     * @param value
+     * @param context
+     * @return boolean
+     */
     @Override
     public boolean isValid(Double value, ConstraintValidatorContext context) {
 

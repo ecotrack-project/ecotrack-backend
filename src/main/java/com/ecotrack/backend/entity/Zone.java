@@ -12,6 +12,9 @@ import org.locationtech.jts.io.WKTReader;
 
 import java.util.List;
 
+/**
+ * Zone entity
+ */
 @Entity
 @Table(name = "zone")
 @NoArgsConstructor
@@ -38,11 +41,18 @@ public class Zone {
     @OneToMany(mappedBy = "zone")
     private List<Trashcan> trashcans;
 
-
+    /**
+     * Get the list of points
+     * @return Polygon
+     */
     public Polygon getPointsList() {
         return deserializePoints(pointsString);
     }
 
+    /**
+     * Set the list of points
+     * @param pointsJson Polygon
+     */
     private Polygon deserializePoints(String pointsJson) {
 
         GeometryFactory geometryFactory = new GeometryFactory();

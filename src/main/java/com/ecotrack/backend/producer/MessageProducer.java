@@ -13,6 +13,11 @@ public class MessageProducer {
     @Autowired
     private JmsTemplate jmsTemplate;
 
+    /**
+     * Send message to mailerQueue
+     * @param mailTO MailTO
+     * @throws JsonProcessingException
+     */
     public void sendMessage(MailTO mailTO) throws JsonProcessingException {
 
         String jsonMessage = new ObjectMapper().writeValueAsString(mailTO);

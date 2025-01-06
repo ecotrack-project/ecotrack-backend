@@ -5,6 +5,9 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/**
+ * Report entity
+ */
 @Entity(name = "Report")
 @Table(name = "report")
 @NoArgsConstructor

@@ -12,30 +12,49 @@ import java.util.List;
 @Repository
 public interface AdminRepository extends JpaRepository<Admin, Long> {
 
-    // Query per prendere un Utente con l'id dell'utente admin
+    /**
+     * Find admin by id
+     * @param adminId
+     * @return
+     */
     @Query("SELECT a " +
             "FROM Admin a " +
             "WHERE id = :adminId")
     Admin findAdmin(@Param("adminId") Long adminId);
 
-
-    // Query per prendere un Utente con l'email
+    /**
+     * Find admin by email
+     * @param adminEmail
+     * @return
+     */
     @Query("SELECT a " +
             "FROM Admin a " +
             "WHERE email = :adminEmail")
     Admin findAdminByEmail(@Param("adminEmail") String adminEmail);
 
-
-    // Query per prendere l'id del admin tramite l'email
+    /**
+     * Find admin id by email
+     * @param adminEmail
+     * @return
+     */
     @Query("SELECT id " +
             "FROM Admin a " +
             "WHERE email = :adminEmail")
     Long findIdAdminByEmail(@Param("adminEmail") String adminEmail);
 
+    /**
+     * Find admin list
+     * @return
+     */
     @Query("SELECT new com.ecotrack.backend.rto.AdminRTO(a.name, a.surname, a.email) " +
             "FROM Admin a")
     List<AdminRTO> findAdminRTOList();
 
+    /**
+     * Find admin list by trashcan id
+     * @param trashcanId
+     * @return
+     */
     @Query("SELECT a " +
             "FROM Trashcan t JOIN t.zone z JOIN z.admins a " +
             "WHERE t.id = :trashcanId")

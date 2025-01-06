@@ -10,6 +10,11 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 @ControllerAdvice
 public class AdminExceptionHandler {
 
+    /**
+     * Handle AdminAlreadyExistsException
+     * @param e
+     * @return ResponseEntity<BaseResponseRTO>
+     */
     @ExceptionHandler(AdminAlreadyExistsException.class)
     public ResponseEntity<BaseResponseRTO> handleAdminAlreadyExistsException(AdminAlreadyExistsException e) {
         return ResponseEntity

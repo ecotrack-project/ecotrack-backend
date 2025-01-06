@@ -15,6 +15,11 @@ public class ReportController {
     @Autowired
     private ReportService reportService;
 
+    /**
+     * Create a new report
+     * @param createReportTO
+     * @return
+     */
     @PostMapping("/create")
     public ResponseEntity<BaseResponseRTO> createReport(@RequestBody @Valid CreateReportTO createReportTO) {
 
@@ -23,6 +28,10 @@ public class ReportController {
 
     }
 
+    /**
+     * Get the list of reports
+     * @return
+     */
     @GetMapping("/list")
     public ResponseEntity<BaseResponseRTO> getReportList() {
 

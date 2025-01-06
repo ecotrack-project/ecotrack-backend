@@ -17,6 +17,12 @@ public class ZoneService {
     @Autowired
     private ZoneRepository zoneRepository;
 
+    /**
+     * Find zone by coordinate
+     * @param latitude
+     * @param longitude
+     * @return Zone
+     */
     public Zone findZoneByCoordinate(Double latitude, Double longitude) {
 
         List<Zone> zones = zoneRepository.findAll();
@@ -29,6 +35,13 @@ public class ZoneService {
 
     }
 
+    /**
+     * Check if point is in zone
+     * @param latitude
+     * @param longitude
+     * @param polygon
+     * @return boolean
+     */
     public boolean pointInZone(Double latitude, Double longitude, Polygon polygon) {
 
         GeometryFactory geometryFactory = new GeometryFactory();

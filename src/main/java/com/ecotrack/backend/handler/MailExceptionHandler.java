@@ -10,6 +10,11 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 @ControllerAdvice
 public class MailExceptionHandler {
 
+    /**
+     * Handle MailException
+     * @param e
+     * @return ResponseEntity<BaseResponseRTO>
+     */
     @ExceptionHandler(MailException.class)
     public ResponseEntity<BaseResponseRTO> handleMailException(MailException e) {
         return ResponseEntity

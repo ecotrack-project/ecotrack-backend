@@ -15,6 +15,11 @@ public class TrashTypeController {
     @Autowired
     private TrashTypeService trashTypeService;
 
+    /**
+     * Create a new trash type
+     * @param createTrashTypeTO
+     * @return BaseResponseRTO
+     */
     @PostMapping
     public ResponseEntity<BaseResponseRTO> createTrashType(@RequestBody @Valid CreateTrashTypeTO createTrashTypeTO) {
 
@@ -23,6 +28,11 @@ public class TrashTypeController {
 
     }
 
+    /**
+     * Delete a trash type
+     * @param trashtypeId
+     * @return BaseResponseRTO
+     */
     @DeleteMapping("/{trashtypeId}")
     public ResponseEntity<BaseResponseRTO> deleteTrashType(@RequestParam("trashtypeId") Long trashtypeId) {
 
@@ -31,6 +41,10 @@ public class TrashTypeController {
 
     }
 
+    /**
+     * Get the list of trash types
+     * @return BaseResponseRTO
+     */
     @GetMapping("/list")
     public ResponseEntity<BaseResponseRTO> getTrashTypeList() {
 

@@ -15,6 +15,11 @@ public class AdminController {
     @Autowired
     private AdminService adminService;
 
+    /**
+     * Create a new admin
+     * @param createAdminTO
+     * @return BaseResponseRTO
+     */
     @PostMapping("/create")
     public ResponseEntity<BaseResponseRTO> createAdmin(@RequestBody @Valid CreateAdminTO createAdminTO) {
 
@@ -23,6 +28,10 @@ public class AdminController {
 
     }
 
+    /**
+     * Get the list of admins
+     * @return BaseResponseRTO
+     */
     @GetMapping("/list")
     public ResponseEntity<BaseResponseRTO> getAdminList() {
 

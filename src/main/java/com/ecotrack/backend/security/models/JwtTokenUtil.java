@@ -27,6 +27,10 @@ public class JwtTokenUtil {
     @Autowired
     private AdminService adminService;
 
+    /**
+     * Get the secret key from the file
+     * @return String
+     */
     public String getSECRET_KEY() {
 
         byte[] keyBytes = new byte[0];
@@ -37,8 +41,11 @@ public class JwtTokenUtil {
         return new String(keyBytes).trim();
     }
 
-
-    //  METODI extract id admin con email
+    /**
+     * Generate token for user
+     * @param email
+     * @return Long
+     */
     public Long extractIdUser(String email) {
         return this.adminService.getIdAdmin(email);
     }
@@ -68,12 +75,20 @@ public class JwtTokenUtil {
         return Jwts.parser().setSigningKey(this.getSECRET_KEY()).parseClaimsJws(token).getBody();
     }
 
+    /**
+     * Check if the token is expired
+     * @param token
+     * @return Boolean
+     */
     private Boolean isTokenExpired(String token) {
         return extractExpiration(token).before(new Date());
     }
 
-
-    // Metodo che crea un JWT prendendo un user
+    /**
+     * Generate token for user
+     * @param adminDetails
+     * @return String
+     */
     public String generateToken(UserDetailsImpl adminDetails) {
         Map<String, Object> claims = new HashMap<>();
         claims.put("idAdmin", adminDetails.getIdAdmin());
@@ -83,6 +98,13 @@ public class JwtTokenUtil {
     }
 
 
+    /**
+     * Create token
+     * @param claims
+     * @param header_token
+     * @param subject
+     * @return String
+     */
     private String createToken(Map<String, Object> claims, Map<String, Object> header_token, String subject) {
         return Jwts.builder()
                 .setClaims(claims)
@@ -93,6 +115,12 @@ public class JwtTokenUtil {
                 .signWith(SignatureAlgorithm.HS256, this.getSECRET_KEY()).compact();
     }
 
+    /**
+     * Validate token
+     * @param token
+     * @param userDetails
+     * @return Boolean
+     */
     public Boolean validateToken(String token, UserDetails userDetails) {
         final String email = extractEmail(token);
         return (email.equals(userDetails.getUsername()) && !isTokenExpired(token));

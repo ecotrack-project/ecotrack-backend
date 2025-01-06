@@ -42,6 +42,11 @@ public class TrashcanService {
     @Autowired
     private CheckErrors checkErrors;
 
+    /**
+     * Update trashcan list
+     * @param updateTrashcanTOList
+     * @return BaseResponseRTO
+     */
     public BaseResponseRTO updateTrashcanList(List<UpdateTrashcanTO> updateTrashcanTOList) {
 
         List<Long> foundTrashcansId = new ArrayList<>();
@@ -88,6 +93,11 @@ public class TrashcanService {
 
     }
 
+    /**
+     * Create a new trashcan
+     * @param createTrashcanTO
+     * @return BaseResponseRTO
+     */
     public BaseResponseRTO createTrashcan(CreateTrashcanTO createTrashcanTO) {
 
         TrashType trashType = trashTypeRepository.findTrashTypeById(createTrashcanTO.getTrashTypeId());
@@ -113,7 +123,10 @@ public class TrashcanService {
         return new BaseResponseRTO("Trashcan created with id: " + trashcan.getId() + " in zone: " + trashcan.getZone().getId(), null);
     }
 
-
+    /**
+     * Get trashcan list
+     * @return BaseResponseRTO
+     */
     public BaseResponseRTO getTrashcanList() {
 
         if (this.userIsAuthenticated()) {
@@ -138,6 +151,11 @@ public class TrashcanService {
 
     }
 
+    /**
+     * Get trashcan list by trash type
+     * @param trashTypeId
+     * @return BaseResponseRTO
+     */
     public BaseResponseRTO getTrashcanListByTrashType(Long trashTypeId) {
         Long zoneId = 1L;
         List<TrashcanRTO> trashcans = trashcanRepository.findTrashcanRTOListByTrashType(zoneId, trashTypeId);
@@ -150,7 +168,11 @@ public class TrashcanService {
 
     }
 
-
+    /**
+     * Delete a trashcan by id
+     * @param trashcanId
+     * @return
+     */
     public BaseResponseRTO deleteTrashcan(Long trashcanId) {
 
         Trashcan trashcan = trashcanRepository.findTrashcanById(trashcanId);
@@ -164,6 +186,10 @@ public class TrashcanService {
         return new BaseResponseRTO("Trashcan deleted with id: " + trashcanId + ".", null);
     }
 
+    /**
+     * Check if the user is authenticated
+     * @return boolean
+     */
     private boolean userIsAuthenticated() {
         return SecurityContextHolder.getContext().getAuthentication().getPrincipal() instanceof UserDetailsImpl;
     }

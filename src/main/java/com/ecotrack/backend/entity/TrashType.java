@@ -6,6 +6,9 @@ import lombok.Setter;
 
 import java.util.List;
 
+/**
+ * TrashType entity
+ */
 @Entity(name = "TrashType")
 @Table(name = "trash_type")
 @NoArgsConstructor

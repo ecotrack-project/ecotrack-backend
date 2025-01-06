@@ -10,6 +10,11 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 @ControllerAdvice
 public class ReportExceptionHandler {
 
+    /**
+     * Handle ReportNotFoundException
+     * @param e
+     * @return ResponseEntity<BaseResponseRTO>
+     */
     @ExceptionHandler(ReportNotFoundException.class)
     public ResponseEntity<BaseResponseRTO> handleReportNotFoundException(ReportNotFoundException e) {
         return ResponseEntity
